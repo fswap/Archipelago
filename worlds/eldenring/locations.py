@@ -6174,6 +6174,12 @@ location_name_groups: Dict[str, Set[str]] = {
     "Post Stormveil": set(),
     # testing 
     "All Locations": set(),
+    
+    # for extra prio options
+    "Random Groups": set(),
+    "Random Locations Low": set(),
+    "Random Locations Med": set(),
+    "Random Locations High": set(),
 } | {region: set() for region in region_order + region_order_dlc}
 
 location_descriptions = {
@@ -6219,7 +6225,7 @@ for location_name, location_table in location_tables.items():
     
 dupable_locations: Dict[str, int] = {}
 for k in ERPriorityLocationGroups.valid_keys:
-    dupable_locations.update({loc: 0 for loc in location_name_groups[k] if not location_dictionary[loc].disallow_duplicates})
+    if len(location_name_groups[k]) != 0: dupable_locations.update({loc: 0 for loc in location_name_groups[k] if not location_dictionary[loc].disallow_duplicates})
 # locations that required_locations might need
 dupable_locations.update({"LG/(SGr): Finger Severer - beside grace": 0, "GP/TPC: Scadutree Fragment - by cross": 0})
 

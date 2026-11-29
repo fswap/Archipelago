@@ -52,11 +52,12 @@ class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_
     """
     display_name = "Key Item Shards"
     default = {
+        "Random": False,
         "RustyKeyShards": {"Req": 1, "Max": 1},
         "RoldMedallionShards": {"Req": 1, "Max": 1},
         "MessmerKindlingShards": {"Req": 3, "Max": 5}
         }
-    valid_keys = ["RustyKeyShards", "RoldMedallionShards", "MessmerKindlingShards"]
+    valid_keys = ["RustyKeyShards", "RoldMedallionShards", "MessmerKindlingShards", "Random"]
     @classmethod
     def get_option_name(cls, value: Dict[str, Any]) -> str:
         return json.dumps(value)
@@ -590,14 +591,25 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Spiritspring Stones**: Spiritspring Stone if spiritspring_stones is on.
     - **Horns**: The horns in the finger ruins.
     - **Forge Reward**: The reward for completing a forge.
+    \nOther
+    - **Random Groups**: Picks random groups to be priority locations.
+    - **Random Locations Low**: Picks 250-350 random locations not excluded to be priority locations.
+    - **Random Locations Med**: Picks 350-550 random locations not excluded to be priority locations.
+    - **Random Locations High**: Picks 550-1000 random locations not excluded to be priority locations.
     """ 
     
     display_name = "Priority Location Groups"
     default = ["Key Items", "DLC Key Items", "Boss Reward", "DLC Boss Reward", "Seedtree", "Map", "DLC Map", "Church", "Cross", "Fragment"]
-    valid_keys = ["Chest", "DLC Chest", "Scarab", "DLC Scarab", "Seedtree", "Basin", "Church", "Map", "DLC Map", "Key Items", "DLC Key Items", 
+    valid_keys = ["Chest", "DLC Chest", "Scarab", "DLC Scarab", "Seedtree", "Basin", "Church", "Map", "DLC Map", "Key Items", "DLC Key Items",
         "Fragment", "Cross", "Revered", "Achievement Boss", "DLC Remembrance Boss", "Boss Reward", "DLC Boss Reward",
-        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward"]
+        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward",
+        "Random Groups", "Random Locations Low", "Random Locations Med", "Random Locations High"]
     valid_keys_casefold = False
+    
+    unconverted_groups = None
+    def verify_keys(self) -> None:
+        super().verify_keys()
+        self.unconverted_groups = self.value
     
 class ERImportantAtPriorityOnly(DefaultOnToggle):
     """Should important items be only at priority locations.

@@ -319,8 +319,32 @@ class EldenRing(World):
         self.created_regions = set()
         self.all_excluded_locations.update(self.options.exclude_locations.value)
         
-        self.options.priority_location_groups.value.update(self.options.priority_locations.value)
+        if not re_gen_passthrough and "Random Groups" in self.options.priority_location_groups.unconverted_groups:
+            self.options.priority_location_groups.value.clear()
+            valid_groups = [g for g in self.options.priority_location_groups.valid_keys if len(location_name_groups[g]) != 0]
+            for group in self.random.sample(valid_groups, k=self.random.randint(1, len(valid_groups))):
+                self.options.priority_location_groups.value.update(location_name_groups[group])
+        elif not re_gen_passthrough and any("Random Locations" in g for g in self.options.priority_location_groups.unconverted_groups):
+            self.options.priority_location_groups.value.clear()
+            valid_locations = []
+            if self.base_enabled:
+                for r in region_order:
+                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations])
+            if self.dlc_enabled:
+                for r in region_order_dlc:
+                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations])
+                if not self.base_enabled and not self.options.add_base_items:
+                    valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if loc.name not in self.all_excluded_locations])
+            if "Random Locations High" in self.options.priority_location_groups.unconverted_groups: 
+                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(550, 1000)))
+            elif "Random Locations Med" in self.options.priority_location_groups.unconverted_groups: 
+                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(350, 550)))
+            elif "Random Locations Low" in self.options.priority_location_groups.unconverted_groups: 
+                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(250, 350)))
+        else:
+            self.options.priority_location_groups.value.update(self.options.priority_locations.value)
         self.options.priority_locations.value.clear()
+        
         self.all_priority_locations.update(self.options.priority_location_groups.value)
         for loc in self.all_priority_locations.copy():
             if (loc not in location_dictionary 
@@ -346,30 +370,39 @@ class EldenRing(World):
                     warning(f"ER host.yaml warning: {group} is not a vaild group.")
                 else: self.options.local_item_only.value.update(item_name_groups[group])
         
-        # verify shard counts
-        for (shard, shard_dict) in self.options.key_item_shards.value.items():
-            if len(shard_dict) != 2 or 'Req' not in shard_dict or 'Max' not in shard_dict:
-                raise OptionError(f"Player {self.player_name} has {shard} that doesn't contain Req and Max entries.")
-
-            if shard == "RoldMedallionShards" and shard_dict['Max'] > 1:
-                if self.options.great_runes_required_mountain.value >= 0:
-                    warning(f"EldenRing Player {self.player_name} has {shard_dict['Max']} RoldMedallionShards in key_item_shards, "
-                            f"so great_runes_required_mountain: {self.options.great_runes_required_mountain.value} will be ignored")
-                self.options.great_runes_required_mountain.value = -1
-
-            for val in shard_dict:
-                max_shard_count = 10
-                if shard_dict[val] < 1:
-                    shard_dict[val] = 1
-                    # warning(f"{shard} {val} less then 1")
-                if shard_dict[val] > max_shard_count:
-                    shard_dict[val] = max_shard_count
-                    # warning(f"{shard} {val} greater then {max_shard_count}")
-            if shard_dict['Req'] > shard_dict['Max']:
-                warning(f"EldenRing Player {self.player_name} requires {shard_dict['Req']} out of {shard_dict['Max']} {shard}, "
-                        f"so both values will be set to {shard_dict['Max']}")
-                shard_dict['Req'] = shard_dict['Max']
         
+        if not re_gen_passthrough and "Random" in self.options.key_item_shards.value and self.options.key_item_shards.value["Random"]:
+            self.options.key_item_shards.value.clear()
+            for shard in self.options.key_item_shards.valid_keys:
+                if shard != "Random":
+                    req = self.random.randint(1, 10)
+                    self.options.key_item_shards.value.update({shard: {"Req": req, "Max": self.random.randint(req, 10)}})
+        else:
+            # verify shard counts
+            for (shard, shard_dict) in self.options.key_item_shards.value.items():
+                if shard != "Random":
+                    if len(shard_dict) != 2 or 'Req' not in shard_dict or 'Max' not in shard_dict:
+                        raise OptionError(f"Player {self.player_name} has {shard} that doesn't contain Req and Max entries.")
+
+                    if shard == "RoldMedallionShards" and shard_dict['Max'] > 1:
+                        if self.options.great_runes_required_mountain.value >= 0:
+                            warning(f"EldenRing Player {self.player_name} has {shard_dict['Max']} RoldMedallionShards in key_item_shards, "
+                                    f"so great_runes_required_mountain: {self.options.great_runes_required_mountain.value} will be ignored")
+                        self.options.great_runes_required_mountain.value = -1
+
+                    for val in shard_dict:
+                        max_shard_count = 10
+                        if shard_dict[val] < 1:
+                            shard_dict[val] = 1
+                            # warning(f"{shard} {val} less then 1")
+                        if shard_dict[val] > max_shard_count:
+                            shard_dict[val] = max_shard_count
+                            # warning(f"{shard} {val} greater then {max_shard_count}")
+                    if shard_dict['Req'] > shard_dict['Max']:
+                        warning(f"EldenRing Player {self.player_name} requires {shard_dict['Req']} out of {shard_dict['Max']} {shard}, "
+                                f"so both values will be set to {shard_dict['Max']}")
+                        shard_dict['Req'] = shard_dict['Max']
+            
         if self.options.important_at_priority_only and len(self.all_priority_locations) < 50: # make sure player adds enough locations
             raise OptionError(f"Player {self.player_name} has important_at_priority_only enabled but has {len(self.all_priority_locations)} "
                               f"priority locations, less than 50 required. Add groups to priority_location_groups.")
