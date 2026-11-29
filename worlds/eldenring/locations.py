@@ -6180,6 +6180,7 @@ location_name_groups: Dict[str, Set[str]] = {
     "Random Locations Low": set(),
     "Random Locations Med": set(),
     "Random Locations High": set(),
+    "Random Locations Extreme": set(),
 } | {region: set() for region in region_order + region_order_dlc}
 
 location_descriptions = {

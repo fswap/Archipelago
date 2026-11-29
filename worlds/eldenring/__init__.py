@@ -335,7 +335,9 @@ class EldenRing(World):
                     valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations])
                 if not self.base_enabled and not self.options.add_base_items:
                     valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if loc.name not in self.all_excluded_locations])
-            if "Random Locations High" in self.options.priority_location_groups.unconverted_groups: 
+            if "Random Locations Extreme" in self.options.priority_location_groups.unconverted_groups: 
+                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=int(len(valid_locations)/2)))
+            elif "Random Locations High" in self.options.priority_location_groups.unconverted_groups: 
                 self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(550, 1000)))
             elif "Random Locations Med" in self.options.priority_location_groups.unconverted_groups: 
                 self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(350, 550)))
@@ -373,6 +375,7 @@ class EldenRing(World):
         
         if not re_gen_passthrough and "Random" in self.options.key_item_shards.value and self.options.key_item_shards.value["Random"]:
             self.options.key_item_shards.value.clear()
+            self.options.great_runes_required_mountain.value = -1
             for shard in self.options.key_item_shards.valid_keys:
                 if shard != "Random":
                     req = self.random.randint(1, 10)

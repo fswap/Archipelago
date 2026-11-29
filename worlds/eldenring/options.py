@@ -596,6 +596,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Random Locations Low**: Picks 250-350 random locations not excluded to be priority locations.
     - **Random Locations Med**: Picks 350-550 random locations not excluded to be priority locations.
     - **Random Locations High**: Picks 550-1000 random locations not excluded to be priority locations.
+    - **Random Locations Extreme**: Picks random half of total locations not excluded to be priority locations.
     """ 
     
     display_name = "Priority Location Groups"
@@ -603,7 +604,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     valid_keys = ["Chest", "DLC Chest", "Scarab", "DLC Scarab", "Seedtree", "Basin", "Church", "Map", "DLC Map", "Key Items", "DLC Key Items",
         "Fragment", "Cross", "Revered", "Achievement Boss", "DLC Remembrance Boss", "Boss Reward", "DLC Boss Reward",
         "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward",
-        "Random Groups", "Random Locations Low", "Random Locations Med", "Random Locations High"]
+        "Random Groups", "Random Locations Low", "Random Locations Med", "Random Locations High", "Random Locations Extreme"]
     valid_keys_casefold = False
     
     unconverted_groups = None
