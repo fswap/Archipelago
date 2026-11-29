@@ -437,6 +437,7 @@ class ERLocationData:
                 if self.name in [l.name for l in location_tables["Roundtable Hold"]]: 
                     names.append("DLC Shop")
             self.disallow_duplicates = True
+        if self.default_item_name == "Starlight Shards" and not self.dlc: names.append("Starlight Shards")
         if self.outoftheway: names.append("Out of the Way")
         if self.hidden: names.append("Hidden")
         if self.blizzard: names.append("Blizzard")
@@ -6137,6 +6138,7 @@ location_name_groups: Dict[str, Set[str]] = {
     "Chest": set(),
     "Scarab": set(),
     "Painting": set(),
+    "Starlight Shards": set(),
     "Shop": set(),
     "Out of the Way": set(),
     "Drop": set(),

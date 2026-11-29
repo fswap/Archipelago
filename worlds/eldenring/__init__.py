@@ -322,23 +322,23 @@ class EldenRing(World):
         if not re_gen_passthrough and "Random Groups" in self.options.priority_location_groups.unconverted_groups:
             self.options.priority_location_groups.value.clear()
             valid_groups = [g for g in self.options.priority_location_groups.valid_keys if len(location_name_groups[g]) != 0]
-            for group in self.random.sample(valid_groups, k=self.random.randint(1, len(valid_groups))):
+            for group in self.random.sample(valid_groups, k=self.random.randint(4, len(valid_groups))):
                 self.options.priority_location_groups.value.update(location_name_groups[group])
         elif not re_gen_passthrough and any("Random Locations" in g for g in self.options.priority_location_groups.unconverted_groups):
             self.options.priority_location_groups.value.clear()
             valid_locations = []
             if self.base_enabled:
                 for r in region_order:
-                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations])
+                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
             if self.dlc_enabled:
                 for r in region_order_dlc:
-                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations])
+                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
                 if not self.base_enabled and not self.options.add_base_items:
-                    valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if loc.name not in self.all_excluded_locations])
+                    valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
             if "Random Locations Extreme" in self.options.priority_location_groups.unconverted_groups: 
                 self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=int(len(valid_locations)/2)))
             elif "Random Locations High" in self.options.priority_location_groups.unconverted_groups: 
-                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(550, 1000)))
+                self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(550, 850)))
             elif "Random Locations Med" in self.options.priority_location_groups.unconverted_groups: 
                 self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=self.random.randint(350, 550)))
             elif "Random Locations Low" in self.options.priority_location_groups.unconverted_groups: 

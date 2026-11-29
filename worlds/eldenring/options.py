@@ -573,6 +573,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Chest**: Base game Chests.
     - **Scarab**: Base game Scarabs.
     - **Painting**: Paintings, not the rewards.
+    - **Starlight Shards**: All Base game locations that contain a Starlight Shard.
     - **Seedtree**: Golden Seed trees.
     - **Church**: Sacred Tears.
     - **Basin**: Basins that contain tears.
@@ -595,7 +596,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Random Groups**: Picks random groups to be priority locations.
     - **Random Locations Low**: Picks 250-350 random locations not excluded to be priority locations.
     - **Random Locations Med**: Picks 350-550 random locations not excluded to be priority locations.
-    - **Random Locations High**: Picks 550-1000 random locations not excluded to be priority locations.
+    - **Random Locations High**: Picks 550-850 random locations not excluded to be priority locations.
     - **Random Locations Extreme**: Picks random half of total locations not excluded to be priority locations.
     """ 
     
@@ -603,7 +604,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     default = ["Key Items", "DLC Key Items", "Boss Reward", "DLC Boss Reward", "Seedtree", "Map", "DLC Map", "Church", "Cross", "Fragment"]
     valid_keys = ["Chest", "DLC Chest", "Scarab", "DLC Scarab", "Seedtree", "Basin", "Church", "Map", "DLC Map", "Key Items", "DLC Key Items",
         "Fragment", "Cross", "Revered", "Achievement Boss", "DLC Remembrance Boss", "Boss Reward", "DLC Boss Reward",
-        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward",
+        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward", "Starlight Shards",
         "Random Groups", "Random Locations Low", "Random Locations Med", "Random Locations High", "Random Locations Extreme"]
     valid_keys_casefold = False
     
