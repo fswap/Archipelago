@@ -327,14 +327,16 @@ class EldenRing(World):
         elif not re_gen_passthrough and any("Random Locations" in g for g in self.options.priority_location_groups.unconverted_groups):
             self.options.priority_location_groups.value.clear()
             valid_locations = []
+            def can_be_random(location: ERLocationData):
+                return (location.name not in self.all_excluded_locations and not location_dictionary[location.name].is_missable(self.options) and location_dictionary[location.name].should_randomize(self.options, self.all_excluded_locations))
             if self.base_enabled:
                 for r in region_order:
-                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
+                    valid_locations.extend([loc.name for loc in location_tables[r] if can_be_random(loc)])
             if self.dlc_enabled:
                 for r in region_order_dlc:
-                    valid_locations.extend([loc.name for loc in location_tables[r] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
+                    valid_locations.extend([loc.name for loc in location_tables[r] if can_be_random(loc)])
                 if not self.base_enabled and not self.options.add_base_items:
-                    valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if loc.name not in self.all_excluded_locations and not location_dictionary[loc.name].missable])
+                    valid_locations.extend([loc.name for loc in location_tables["Roundtable Hold DLC Only"] if can_be_random(loc)])
             if "Random Locations Extreme" in self.options.priority_location_groups.unconverted_groups: 
                 self.options.priority_location_groups.value.update(self.random.sample(valid_locations, k=int(len(valid_locations)/2)))
             elif "Random Locations High" in self.options.priority_location_groups.unconverted_groups: 
@@ -352,7 +354,8 @@ class EldenRing(World):
             if (loc not in location_dictionary 
                 or not self.options.enable_dlc and location_dictionary[loc].dlc
                 or not self.base_enabled and not location_dictionary[loc].dlc
-                or location_dictionary[loc].missable or loc in self.all_excluded_locations):
+                or location_dictionary[loc].is_missable(self.options) or loc in self.all_excluded_locations 
+                or not location_dictionary[loc].should_randomize(self.options, self.all_excluded_locations)):
                 self.all_priority_locations.remove(loc)
             
         # remove excluded from prio then make sure excluded doesnt contain prog or useful
@@ -362,7 +365,7 @@ class EldenRing(World):
                 or not self.base_enabled and not self.options.add_base_items and not location_dictionary[loc].dlc
                 or (ItemClassification.progression in item_table[location_dictionary[loc].default_item_name].is_important(self.options)
                     or ItemClassification.useful in item_table[location_dictionary[loc].default_item_name].is_important(self.options))
-                    and (self.options.excluded_location_behavior >= 3 or self.options.missable_location_behavior >= 3 and location_dictionary[loc].missable)
+                    and (self.options.excluded_location_behavior >= 3 or self.options.missable_location_behavior >= 3 and location_dictionary[loc].is_missable(self.options))
                 or (self.base_enabled or self.options.add_base_items) and loc in [t.name for t in location_tables["Roundtable Hold DLC Only"]]):
                 self.all_excluded_locations.remove(loc)
         
@@ -2379,6 +2382,10 @@ class EldenRing(World):
             ], lambda state: self._can_go_to(state, "Capital Outskirts") and state.has("Sewer-Gaol Key", self.player)
                 and state.has("Seedbed Curse", self.player, 5))
     
+            # Kenneth Haight
+    
+            self._add_location_rule("LG/MO: Golden Seed - kill Kenneth Haight", lambda state: self._can_go_to(state, "Stormveil Castle"))
+            
             # MARK: Nepheli
             
             self._add_location_rule(["RH: Arsenal Charm - talk to Nepheli before and after defeating SV mainboss"

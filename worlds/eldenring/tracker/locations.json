@@ -3723,10 +3723,10 @@
     ]
   },
   {
-    "name": "SV/LC: \"Prophecy\" Painting - in a room to S",
+    "name": "SV/LC: \"Prophecy\" Painting - painting in a room to S",
     "sections": [
       {
-        "name": "SV/LC: \"Prophecy\" Painting - in a room to S"
+        "name": "SV/LC: \"Prophecy\" Painting - painting in a room to S"
       }
     ],
     "map_locations": [
@@ -5520,10 +5520,10 @@
     ]
   },
   {
-    "name": "WP/(TwR): Winged Scythe - underground",
+    "name": "WP/(TwR): Winged Scythe - in chest underground",
     "sections": [
       {
-        "name": "WP/(TwR): Winged Scythe - underground"
+        "name": "WP/(TwR): Winged Scythe - in chest underground"
       }
     ],
     "map_locations": [
@@ -5637,7 +5637,7 @@
         "name": "WP/(CM): Furlcalling Finger Remedy - NW roof area, SE from ladder"
       },
       {
-        "name": "WP/(CM): Claymore - chest NW of corpse pile in room"
+        "name": "WP/(CM): Claymore - in chest NW of corpse pile in room"
       }
     ],
     "map_locations": [
@@ -14631,7 +14631,7 @@
         "name": "CL/(STS): Spelldrake Talisman +1 - in chest behind seal above SUS grace to NE"
       },
       {
-        "name": "CL/(STS): \"Redmane\" Painting - upstairs from SUS grace to right"
+        "name": "CL/(STS): \"Redmane\" Painting - painting upstairs from SUS grace to right"
       }
     ],
     "map_locations": [
@@ -25059,10 +25059,10 @@
     ]
   },
   {
-    "name": "LRC/FMFF: \"Flightless Bird\" Painting - by grace",
+    "name": "LRC/FMFF: \"Flightless Bird\" Painting - painting by grace",
     "sections": [
       {
-        "name": "LRC/FMFF: \"Flightless Bird\" Painting - by grace"
+        "name": "LRC/FMFF: \"Flightless Bird\" Painting - painting by grace"
       },
       {
         "name": "LRC/FMFF: Furlcalling Finger Remedy - second floor in Gideon's room"
@@ -43770,13 +43770,13 @@
     ]
   },
   {
-    "name": "ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SE",
+    "name": "ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SW",
     "sections": [
       {
-        "name": "ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SE"
+        "name": "ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SW"
       },
       {
-        "name": "ARR/RARE: Furnace Visage - furnace golem to SE"
+        "name": "ARR/RARE: Furnace Visage - furnace golem to SW"
       }
     ],
     "map_locations": [

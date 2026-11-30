@@ -119,6 +119,9 @@ class ERItemData:
     
     ammo: bool = False
     """Whether this is ammo for a weapon."""
+    
+    painting: bool = False
+    """Paintings"""
 
     def __post_init__(self):
         self.ap_code = self.ap_code or ERItemData.__item_id
@@ -261,7 +264,11 @@ class ERItemData:
         if options.enable_dlc:
             if options.dlc_start and self.base_name == "Starlight Shards": return ItemClassification.filler
             if options.scadu_at_priority and options.important_at_priority_only and self.scadu: return ItemClassification.progression
-
+            
+        if self.painting and any("Random Locations" in g for g in options.priority_location_groups.unconverted_groups):
+            if (self.is_dlc and options.enable_dlc and not options.add_dlc_items 
+                or not self.is_dlc and not (options.enable_dlc and options.dlc_start)): return ItemClassification.progression
+        
         return self.classification
 
 class ERItem(Item):
@@ -1842,13 +1849,13 @@ _vanilla_items = [
     ERItemData("Meeting Place Map", 8198, ERItemCategory.GOODS, skip=True),
     ERItemData("Discarded Palace Key", 8199, ERItemCategory.GOODS, classification=ItemClassification.progression),
 
-    ERItemData("\"Homing Instinct\" Painting", 8200, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Resurrection\" Painting", 8201, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Champion's Song\" Painting", 8202, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Sorcerer\" Painting", 8203, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Prophecy\" Painting", 8204, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Flightless Bird\" Painting", 8205, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Redmane\" Painting", 8206, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Homing Instinct\" Painting", 8200, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Resurrection\" Painting", 8201, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Champion's Song\" Painting", 8202, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Sorcerer\" Painting", 8203, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Prophecy\" Painting", 8204, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Flightless Bird\" Painting", 8205, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Redmane\" Painting", 8206, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
 
     ERItemData("Zorayas's Letter", 8221, ERItemCategory.GOODS, skip=True),
     ERItemData("Alexander's Innards", 8222, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
@@ -1972,7 +1979,7 @@ _vanilla_items = [
     ERItemData("Unalloyed Gold Needle (Broken)", 8975, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Unalloyed Gold Needle (Fixed)", 8976, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Valkyrie's Prosthesis", 8977, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("Unalloyed Gold Needle (Milicent)", 8196, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized), # moved stuff
+    ERItemData("Unalloyed Gold Needle (Milicent)", 8196, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Miquella's Needle", 2190, ERItemCategory.GOODS),
     ERItemData("Sellia's Secret", 8978, ERItemCategory.GOODS, skip=True),
     
@@ -2858,9 +2865,9 @@ _dlc_items = [
     ERItemData("Prayer Room Key", 2008036, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Tower of Shadow Message", 2008037, ERItemCategory.GOODS, skip=True),
 
-    ERItemData("\"Incursion\" Painting", 2008200, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"The Sacred Tower\" Painting", 2008201, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("\"Domain of Dragons\" Painting", 2008202, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Incursion\" Painting", 2008200, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"The Sacred Tower\" Painting", 2008201, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
+    ERItemData("\"Domain of Dragons\" Painting", 2008202, ERItemCategory.GOODS, painting=True, classification=ItemClassification.progression_deprioritized),
 
     ERItemData("Map: Gravesite Plain", 2008600, ERItemCategory.GOODS, map=True, classification=ItemClassification.useful),
     ERItemData("Map: Scadu Altus", 2008601, ERItemCategory.GOODS, map=True, classification=ItemClassification.useful),

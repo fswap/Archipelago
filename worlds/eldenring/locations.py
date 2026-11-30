@@ -330,7 +330,10 @@ class ERLocationData:
 
     def is_missable(self, options: EROptions) -> bool:
         """Whether this location is missable given a set of options."""
-        if self.key == "160000,0:0016007310::" and options.deathless: return True # item behind raya tp
+        if (
+            self.key == "160000,0:0016007310::" and options.deathless # item behind raya tp
+            or self.death
+            ): return True 
         return self.missable if isinstance(self.missable, bool) else self.missable(self, options)
 
     def should_omit(self, options: EROptions, excludes: Set[str]) -> bool:
@@ -607,7 +610,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("SV/RT: Ash of War: Storm Assault - jump off raise part of outer wall to NW, scarab after breakable platform", "Ash of War: Storm Assault", key="100000,0:0000540170::", scarab=True, targets=('lot:40170')),
         ERLocationData("SV/SeC: Ash of War: Stormcaller - scarab to SW", "Ash of War: Stormcaller", key="100000,0:0000540172::", scarab=True, targets=('lot:40172')),
         ERLocationData("SV/LC: Rancorcall - shortcut door to W, scarab at bottom to S", "Rancorcall", key="100000,0:0000540174::", scarab=True, targets=('lot:40174')),
-        ERLocationData("SV/LC: \"Prophecy\" Painting - in a room to S", "\"Prophecy\" Painting", key="100000,0:0000580040::", painting=True, targets=('lot:80040')),
+        ERLocationData("SV/LC: \"Prophecy\" Painting - painting in a room to S", "\"Prophecy\" Painting", key="100000,0:0000580040::", painting=True, targets=('lot:80040')),
         ERLocationData("SV/LC: Wooden Greatshield - in wooden structure NE side of massive courtyard", "Wooden Greatshield", key="100000,0:0010007005::", targets=('lot:10000005')),
         ERLocationData("SV/RT: Hawk Crest Wooden Shield - shortcut elevator to SE, to N through door, behind imp statue", "Hawk Crest Wooden Shield", key="100000,0:0010007015::", targets=('lot:10000015')), # 1
         ERLocationData("SV/RT: Miséricorde - shortcut elevator to SE, to N through door, behind imp statue", "Miséricorde", key="100000,0:0010007025::", targets=('lot:10000025')), # 1
@@ -800,13 +803,12 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("LG/(WR): Carian Slicer - Royal House Scroll", "Carian Slicer", key="140000,0:0000000000:100050,100275,100400,1034509451,1037469301,1044369245:", missable=True, sorceries=True, shop=True, conditional=True, targets=('shop:100062', 'shop:100284', 'shop:100407')),
         ERLocationData("LG/(WR): Great Glintstone Shard - Academy Scroll", "Great Glintstone Shard", key="140000,0:0000000000:100050,100275,100400,1034509455,1037469316,1044369250:", missable=True, sorceries=True, shop=True, conditional=True, targets=('shop:100059', 'shop:100281', 'shop:100404')),
         ERLocationData("LG/(WR): Swift Glintstone Shard - Academy Scroll", "Swift Glintstone Shard", key="140000,0:0000000000:100050,100275,100400,1034509455,1037469316,1044369250:", missable=True, sorceries=True, shop=True, conditional=True, targets=('shop:100060', 'shop:100282', 'shop:100405')),
-        # this isn't sorceries, so that pumpkin heads priority can place here, even with spell at spell shop
-        ERLocationData("LG/(WR): Glintstone Pebble - Sellen Shop", "Glintstone Pebble", key="140000,0:0000000000:100050:", sorceries=False, shop=True, targets=('shop:100050')), 
-        ERLocationData("LG/(WR): Glintstone Stars - Sellen Shop", "Glintstone Stars", key="140000,0:0000000000:100050:", sorceries=True, shop=True, targets=('shop:100055')),
-        ERLocationData("LG/(WR): Crystal Barrage - Sellen Shop", "Crystal Barrage", key="140000,0:0000000000:100050:", sorceries=True, shop=True, targets=('shop:100053')),
-        ERLocationData("LG/(WR): Glintstone Arc - Sellen Shop", "Glintstone Arc", key="140000,0:0000000000:100050:", sorceries=True, shop=True, targets=('shop:100054')),
-        ERLocationData("LG/(WR): Scholar's Armament - Sellen Shop", "Scholar's Armament", key="140000,0:0000000000:100050:", sorceries=True, shop=True, targets=('shop:100051')),
-        ERLocationData("LG/(WR): Scholar's Shield - Sellen Shop", "Scholar's Shield", key="140000,0:0000000000:100050:", sorceries=True, shop=True, targets=('shop:100052')),
+        ERLocationData("LG/(WR): Glintstone Pebble - Sellen Shop", "Glintstone Pebble", key="140000,0:0000000000:100050:", missable=True, sorceries=False, shop=True, targets=('shop:100050')), 
+        ERLocationData("LG/(WR): Glintstone Stars - Sellen Shop", "Glintstone Stars", key="140000,0:0000000000:100050:", missable=True, sorceries=True, shop=True, targets=('shop:100055')),
+        ERLocationData("LG/(WR): Crystal Barrage - Sellen Shop", "Crystal Barrage", key="140000,0:0000000000:100050:", missable=True, sorceries=True, shop=True, targets=('shop:100053')),
+        ERLocationData("LG/(WR): Glintstone Arc - Sellen Shop", "Glintstone Arc", key="140000,0:0000000000:100050:", missable=True, sorceries=True, shop=True, targets=('shop:100054')),
+        ERLocationData("LG/(WR): Scholar's Armament - Sellen Shop", "Scholar's Armament", key="140000,0:0000000000:100050:", missable=True, sorceries=True, shop=True, targets=('shop:100051')),
+        ERLocationData("LG/(WR): Scholar's Shield - Sellen Shop", "Scholar's Shield", key="140000,0:0000000000:100050:", missable=True, sorceries=True, shop=True, targets=('shop:100052')),
         
         ERLocationData("LG/(WR): Starlight Shards - given by Sellen after you show her Stars of Ruin", "Starlight Shards", key="140000,0:0000400103::", missable=True, exclusive=True, targets=('lot:101030')),
         
@@ -917,7 +919,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("LG/ALS: Larval Tear - transforming enemy to E", "Larval Tear", key="604435,0:1044357100::", targets=('lot:1044350100')),
         ERLocationData("LG/ALS: Great Épée - to E in chest", "Great Épée", key="604435,0:1044357900::", chest=True, targets=('lot:1044350900')),
         
-        ERLocationData("LG/(WR): Sellian Sealbreaker - given by Sellen after you show her Comet Azur", "Sellian Sealbreaker", key="604436,0:0000400102::", targets=('lot:101020')), #sellen quest
+        ERLocationData("LG/(WR): Sellian Sealbreaker - given by Sellen after you show her Comet Azur", "Sellian Sealbreaker", key="604436,0:0000400102::", missable=True, targets=('lot:101020')), #sellen quest
         
         ERLocationData("LG/ALS: Ash of War: Unsheathe - scarab to NW", "Ash of War: Unsheathe", key="604436,0:0000540112::", scarab=True, targets=('lot:40112')),
         ERLocationData("LG/(WR): Glowstone x2 - within ruins", "Glowstone x2", key="604436,0:1044367000::", targets=('lot:1044360000')),
@@ -1917,7 +1919,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("LRC|LAC/RC: Corhyn's Robe - kill Brother Corhyn", "Corhyn's Robe", key="110000,0:0000400370::", missable=True, death=True, targets=('lot:103702', 'lot:113702')),
         #not random ERLocationData("LRC: Corhyn's Bell Bearing - kill Brother Corhyn", "Corhyn's Bell Bearing", key="110000,0:0000400370::", missable=True, death=True),
         ERLocationData("LRC/AB: Ash of War: Thunderbolt - scarab down stairs to NW, over left railing before dragon wing", "Ash of War: Thunderbolt", key="110000,0:0000540372::", scarab=True, targets=('lot:40372')),
-        ERLocationData("LRC/FMFF: \"Flightless Bird\" Painting - by grace", "\"Flightless Bird\" Painting", key="110000,0:0000580050::", painting=True, targets=('lot:80050')),
+        ERLocationData("LRC/FMFF: \"Flightless Bird\" Painting - painting by grace", "\"Flightless Bird\" Painting", key="110000,0:0000580050::", painting=True, targets=('lot:80050')),
         ERLocationData("LRC/AB: Alberich's Pointed Hat - up stairs, to SW in old RH, middle of lower carpet", "Alberich's Pointed Hat", key="110000,0:0011007005::", targets=('lot:11000005')),
         ERLocationData("LRC/AB: Alberich's Robe - up stairs, to SW in old RH, middle of lower carpet", "Alberich's Robe", key="110000,0:0011007005::", targets=('lot:11000006')),
         ERLocationData("LRC/AB: Alberich's Bracers - up stairs, to SW in old RH, middle of lower carpet", "Alberich's Bracers", key="110000,0:0011007005::", targets=('lot:11000007')),
@@ -3161,7 +3163,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("CL/CP: Golden Rune [9] - enemy drop SW of CP, near broken pillars 3", "Golden Rune [9]", key="605038,0:1050387970::", targets=('lot:420140020')),
         ERLocationData("CL/CP: Golden Rune [9] - enemy drop SW of CP, near branch 1", "Golden Rune [9]", key="605038,0:1050387980::", targets=('lot:420140010')),
         ERLocationData("CL/CP: Golden Rune [9] - enemy drop SW of CP, near branch 2", "Golden Rune [9]", key="605038,0:1050387990::", targets=('lot:420140000')),
-        ERLocationData("CL/(STS): \"Redmane\" Painting - upstairs from SUS grace to right", "\"Redmane\" Painting", key="605039,0:0000580060::", painting=True, targets=('lot:80060')),
+        ERLocationData("CL/(STS): \"Redmane\" Painting - painting upstairs from SUS grace to right", "\"Redmane\" Painting", key="605039,0:0000580060::", painting=True, targets=('lot:80060')),
         ERLocationData("CL/(STS): Poison Grease x2 - upstairs from SUS grace, straight up next stairs", "Poison Grease x2", key="605039,0:1050397000::", targets=('lot:1050390000')),
         ERLocationData("CL/(STS): Toxic Mushroom x5 - upstairs from SUS grace, straight up next stairs, on roof to left", "Toxic Mushroom x5", key="605039,0:1050397010::", targets=('lot:1050390010')),
         ERLocationData("CL/CP: Starlight Shards - E of CP", "Starlight Shards", key="605039,0:1050397060::", targets=('lot:1050390060')),
@@ -4170,10 +4172,10 @@ location_tables: Dict[str, List[ERLocationData]] = {
     ],
     "Sellia Hideaway":[ # dragonbarrow_selliahideaway                     done
         ERLocationData("DB/(SH): Stars of Ruin - lower first big room N side, need Sellian Sealbreaker, given by Lusat", "Stars of Ruin", key="311100,0:0000400430::", unsweepable=True, targets=('lot:104300')),
-        ERLocationData("DB/(SH): Lusat's Glintstone Crown - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Glintstone Crown", key="311100,0:0000400431::", targets=('lot:114310')),
-        ERLocationData("DB/(SH): Lusat's Robe - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Robe", key="311100,0:0000400431::", targets=('lot:114311')),
-        ERLocationData("DB/(SH): Lusat's Manchettes - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Manchettes", key="311100,0:0000400431::", targets=('lot:114312')),
-        ERLocationData("DB/(SH): Old Sorcerer's Legwraps - side with Sellen, lower first big room N side, where Lusat was", "Old Sorcerer's Legwraps", key="311100,0:0000400431::", targets=('lot:114313')),
+        ERLocationData("DB/(SH): Lusat's Glintstone Crown - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Glintstone Crown", key="311100,0:0000400431::", missable=True, targets=('lot:114310')),
+        ERLocationData("DB/(SH): Lusat's Robe - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Robe", key="311100,0:0000400431::", missable=True, targets=('lot:114311')),
+        ERLocationData("DB/(SH): Lusat's Manchettes - side with Sellen, lower first big room N side, where Lusat was", "Lusat's Manchettes", key="311100,0:0000400431::", missable=True, targets=('lot:114312')),
+        ERLocationData("DB/(SH): Old Sorcerer's Legwraps - side with Sellen, lower first big room N side, where Lusat was", "Old Sorcerer's Legwraps", key="311100,0:0000400431::", missable=True, targets=('lot:114313')),
         ERLocationData("DB/(SH): Crystal Torrent - boss drop", "Crystal Torrent", key="311100,0:0000520460::", altboss=True, minidungeonboss=True, caveboss=True, targets=('lot:20460')),
         ERLocationData("DB/(SH): Golden Rune [3] - in front of the illusory wall", "Golden Rune [3]", key="311100,0:0031117000::", targets=('lot:31110000')),
         ERLocationData("DB/(SH): Lost Ashes of War - lower first big room", "Lost Ashes of War", key="311100,0:0031117010::", targets=('lot:31110010')),
@@ -4557,7 +4559,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("WP/ToR: Golden Rune [1] 4 - graveyard W of ToR", "Golden Rune [1]", key="604132,0:1041327040::", targets=('lot:1041320040')),
         ERLocationData("WP/ToR: Golden Rune [3] - graveyard W of ToR", "Golden Rune [3]", key="604132,0:1041327050::", targets=('lot:1041320050')),
         
-        ERLocationData("WP/(WR): Sellen's Primal Glintstone - talk to Sellen", "Sellen's Primal Glintstone", key="604133,0:0000400100::", targets=('lot:101000')),
+        ERLocationData("WP/(WR): Sellen's Primal Glintstone - talk to Sellen", "Sellen's Primal Glintstone", key="604133,0:0000400100::", missable=True, targets=('lot:101000')),
         
         ERLocationData("WP/WR: Golden Rune [1] - W of WR on beach", "Golden Rune [1]", key="604133,0:1041337000::", targets=('lot:1041330000')),
         ERLocationData("WP/WR: Golden Rune [5] - W of WR on beach", "Golden Rune [5]", key="604133,0:1041337010::", targets=('lot:1041330010')),
@@ -4573,7 +4575,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("WP/(TwR): Beast Liver - within ruins", "Beast Liver", key="604234,0:1042347010::", targets=('lot:1042340010')),
         ERLocationData("WP/TwR: Golden Rune [2] -  on beach NW of TwR", "Golden Rune [2]", key="604234,0:1042347020::", targets=('lot:1042340020')),
         ERLocationData("WP/(CP): Gilded Iron Shield - in graveyard", "Gilded Iron Shield", key="604234,0:1042347030::", targets=('lot:1042340030')),
-        ERLocationData("WP/(TwR): Winged Scythe - underground", "Winged Scythe", key="604234,0:1042347100::", targets=('lot:1042340100')),
+        ERLocationData("WP/(TwR): Winged Scythe - in chest underground", "Winged Scythe", key="604234,0:1042347100::", chest=True, targets=('lot:1042340100')),
         ERLocationData("WP/(CM): Grafted Blade Greatsword - boss drop", "Grafted Blade Greatsword", key="604330,0:0000510800::", boss=True, achievement=True, targets=('lot:10800')),
         ERLocationData("WP/(CM): Somber Smithing Stone [1] - after BRG, behind SW tower on beach", "Somber Smithing Stone [1]", key="604330,0:1043307000::", targets=('lot:1043300000')),
         ERLocationData("WP/(CM): Fire Arrow x15 - after BRG, N beach corner", "Fire Arrow x15", key="604330,0:1043307010::", targets=('lot:1043300010')),
@@ -4595,7 +4597,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("WP/(CM): Whip - after BC, room after wooden beam drops", "Whip", key="604331,0:1043317370::", targets=('lot:1043310370')),
         ERLocationData("WP/CM: Golden Rune [1] - NW of CM", "Golden Rune [1]", key="604331,0:1043317400::", targets=('lot:1043310400')),
         ERLocationData("WP/(CM): Twinblade Talisman - after BC, chest top of W tower", "Twinblade Talisman", key="604331,0:1043317900::", talisman=True, chest=True, targets=('lot:1043310900')),
-        ERLocationData("WP/(CM): Claymore - chest NW of corpse pile in room", "Claymore", key="604331,0:1043317910::", targets=('lot:1043310910')),
+        ERLocationData("WP/(CM): Claymore - in chest NW of corpse pile in room", "Claymore", key="604331,0:1043317910::", chest=True, targets=('lot:1043310910')),
         ERLocationData("WP/AV: Yellow Ember - on way to AV, SW of AV", "Yellow Ember", key="604332,0:1043327000::", targets=('lot:1043320000')),
         ERLocationData("WP/ME: Sliver of Meat - S of ME", "Sliver of Meat", key="604332,0:1043327010::", targets=('lot:1043320010')),
         ERLocationData("WP/ME: Golden Rune [6] - enemy drop S of ME", "Golden Rune [6]", key="604332,0:1043327990::", targets=('lot:420112000')),
@@ -5519,8 +5521,8 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("ARR/CBME: Beast Horn x2 - up sealed spiritspring, on SW pillar walkway, seal is to N downstairs, outside to left", "Beast Horn x2", key="614546,0:2045467000::", targets=('lot:2045460000')),
         ERLocationData("ARR/CBME: Mottled Necklace +2 - in chest up sealed spiritspring, top of stairs, seal is to N downstairs, outside to left", "Mottled Necklace +2", key="614546,0:2045467900::", talisman=True, chest=True, targets=('lot:2045460900')),
         
-        ERLocationData("ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SE", "Crimson-Sapping Cracked Tear", key="614546,0:0000065420::", furnacegolem=True, targets=('lot:2045460501')),
-        ERLocationData("ARR/RARE: Furnace Visage - furnace golem to SE", "Furnace Visage", key="614546,0:2045467500::", furnacegolem=True, targets=('lot:2045460500')),
+        ERLocationData("ARR/RARE: Crimson-Sapping Cracked Tear - furnace golem to SW", "Crimson-Sapping Cracked Tear", key="614546,0:0000065420::", furnacegolem=True, targets=('lot:2045460501')),
+        ERLocationData("ARR/RARE: Furnace Visage - furnace golem to SW", "Furnace Visage", key="614546,0:2045467500::", furnacegolem=True, targets=('lot:2045460500')),
         ERLocationData("ARR/VMT: Fine Crucible Feather Talisman - down W hall from giant room second floor, right at intersection, up on roots", "Fine Crucible Feather Talisman", key="614548,0:2045487000::", talisman=True, targets=('lot:2045480000')),
     ],
     "Rauh Base":[ # rauhbase                                              done
