@@ -557,7 +557,7 @@ class EarlyLegacyDungeonsEarly(Toggle):
 # MARK: Priority Stuff
     
 class ERPriorityLocationGroups(PriorityLocations):
-    """Prevent these location types from having an unimportant items.
+    """Prevent these location types from having an unimportant item.
     
     If you add more priority locations then progression items, random priority locations will contain normal items.
     Otherwise your world would contain a lot of other worlds progression.
@@ -577,7 +577,8 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Seedtree**: Golden Seed trees.
     - **Church**: Sacred Tears.
     - **Basin**: Basins that contain tears.
-    \nDLC
+    
+    DLC
     - **DLC Remembrance Boss**: DLC Remembrance bosses.
     - **DLC Boss Reward**: DLC bosses. *Use exclude_locations: 'Dungeon' for overworld bosses only.*
     - **DLC Key Items**: DLC Key items.
@@ -592,7 +593,8 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Spiritspring Stones**: Spiritspring Stone if spiritspring_stones is on.
     - **Horns**: The horns in the finger ruins.
     - **Forge Reward**: The reward for completing a forge.
-    \nOther
+    
+    Other
     - **Random Groups**: Picks random groups to be priority locations.
     - **Random Locations Low**: Picks 250-350 random locations not excluded to be priority locations.
     - **Random Locations Med**: Picks 350-550 random locations not excluded to be priority locations.

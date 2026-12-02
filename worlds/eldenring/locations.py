@@ -5951,7 +5951,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("JP/FJP: Igon's Loincloth - to E on Igon's corpse after JP mainboss", "Igon's Loincloth", key="614842,0:0000400712::", missable=True, targets=('lot:107114', 'lot:107124', 'lot:117105')),
         # not random ERLocationData("JP/FJP: Igon's Bell Bearing - to E on Igon's corpse after JP mainboss", "Igon's Bell Bearing", key="614842,0:0000400712::", missable=True),
         # random dupe ERLocationData("JP/FJP: Igon's Greatbow - to E on Igon's corpse after JP mainboss", "Igon's Greatbow", key="614842,0:0000400712::", missable=True),
-        ERLocationData("JP/JPM: Rock Heart - \"Domain of Dragons\" Painting reward, after first spirit spring head down return path", "Rock Heart", key="615339,0:0000580420::", missable=True, targets=('lot:80420')),
+        ERLocationData("JP/JPM: Rock Heart - \"Domain of Dragons\" Painting reward, after first spiritspring head down return path", "Rock Heart", key="615339,0:0000580420::", missable=True, targets=('lot:80420')),
         ERLocationData("JP/JPM: Somber Ancient Dragon Smithing Stone - up second spirit sping, to N down below", "Somber Ancient Dragon Smithing Stone", key="615339,0:2053397010::", targets=('lot:2053390010')),
         ERLocationData("JP/FJP: Scadutree Fragment - under where the boulder spawns", "Scadutree Fragment", key="615339,0:2053397020::", fragment=True, targets=('lot:2053390020')),
         ERLocationData("JP/FJP: Red Fulgurbloom x8 - to E after 2 spirit spings", "Red Fulgurbloom x8", key="615340,0:2053407000::", targets=('lot:2053400000')),

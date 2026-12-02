@@ -1602,7 +1602,7 @@ class EldenRing(World):
                 "LL/BCM: Larval Tear - \"Resurrection\" Painting reward to S by graves",
                 ], "\"Resurrection\" Painting")
             self._add_location_rule("AP/RP: Harp Bow - \"Champion's Song\" Painting reward to S top of grave steps", "\"Champion's Song\" Painting")
-            self._add_location_rule("AP/(DWV): Fire's Deadly Sin - \"Flightless Bird\" Painting reward S from boss","\"Flightless Bird\" Painting")
+            self._add_location_rule("AP/(DWV): Fire's Deadly Sin - \"Flightless Bird\" Painting reward S from boss", "\"Flightless Bird\" Painting")
             self._add_location_rule("MotG/SR: Greathood - Painting reward NW of SR on bridge", "\"Sorcerer\" Painting")
             
             # vm drawing room, stuff that needs key
@@ -1769,7 +1769,7 @@ class EldenRing(World):
             self._add_location_rule("GP/BG: Serpent Crest Shield - painting reward SE of BG", "\"Incursion\" Painting")
             self._add_location_rule("RB/NNM: Spiraltree Seal - \"The Sacred Tower\" Painting reward SW of NNM", 
                 lambda state: state.has("\"The Sacred Tower\" Painting", self.player) and self._can_go_to(state, "Enir-Ilim"))
-            self._add_location_rule("JP/JPM: Rock Heart - \"Domain of Dragons\" Painting reward, after first spirit spring head down return path", "\"Domain of Dragons\" Painting")
+            self._add_location_rule("JP/JPM: Rock Heart - \"Domain of Dragons\" Painting reward, after first spiritspring head down return path", "\"Domain of Dragons\" Painting")
             
             # furnace golem / Hefty Furnace Pot
             self._add_location_rule([
@@ -3313,6 +3313,7 @@ class EldenRing(World):
             region_name: str = ""
             vanilla_tier: int = 0
             max_tier: int = 0
+            fake_region: bool = False
             
         region_table = [
             region_sphere("Limgrave", 2, 2),
@@ -3341,7 +3342,7 @@ class EldenRing(World):
             region_sphere("Consecrated Snowfield", 17, 21),
             region_sphere("Mohgwyn Palace", 18, 21),
             region_sphere("Miquella's Haligtree", 19, 21),
-            region_sphere("Final", 17, 21),
+            region_sphere("Final", 17, 21, fake_region=True),
             
             region_sphere("Gravesite Plain", 1, 3),
             region_sphere("Belurat", 2, 5),
@@ -3359,7 +3360,7 @@ class EldenRing(World):
             region_sphere("Midra's Manse", 11, 13),
             region_sphere("Hinterland", 11, 13),
             region_sphere("Finger Ruins", 12, 14),
-            region_sphere("DLC Final", 13, 14),
+            region_sphere("DLC Final", 13, 14, fake_region=True),
         ]
         
         boss_override = [ # WIP, didnt check if all base game bosses should be scaled dif
@@ -3392,7 +3393,7 @@ class EldenRing(World):
                         else: self.boss_scaling.update({boss.flag: max(sphere.vanilla_tier - round(sphere.vanilla_tier/10), min(sphere.max_tier, base_minimum_sphere))})
                 if base_found:
                     print(f"{sphere.region_name}, Vanilla: {sphere.vanilla_tier}, Calculated: {max(sphere.vanilla_tier - round(sphere.vanilla_tier/10), min(sphere.max_tier, base_minimum_sphere))}")
-                    base_minimum_sphere += 1
+                    if not sphere.fake_region: base_minimum_sphere += 1
             if self.dlc_enabled:
                 dlc_found = False
                 for boss in dlc_bosses:
@@ -3406,7 +3407,7 @@ class EldenRing(World):
                         else: self.boss_scaling.update({boss.flag: max(sphere.vanilla_tier - round(sphere.vanilla_tier/10), min(sphere.max_tier, dlc_minimum_sphere))})
                 if dlc_found:
                     print(f"{sphere.region_name}, Vanilla: {sphere.vanilla_tier}, Calculated: {max(sphere.vanilla_tier - round(sphere.vanilla_tier/10), min(sphere.max_tier, dlc_minimum_sphere))}")
-                    dlc_minimum_sphere += 1
+                    if not sphere.fake_region: dlc_minimum_sphere += 1
 
     @classmethod
     def stage_post_fill(cls, multiworld: MultiWorld):
@@ -3750,7 +3751,7 @@ class EldenRing(World):
                 if shard_list[shard] in self.options.key_item_shards.value and self.options.key_item_shards.value[shard_list[shard]]['Max'] > 1
             },
             "forceBosses": force_bosses,
-            "forceScaling": self.boss_scaling,
+            "forceScaling": json.dumps(self.boss_scaling),
             "apIdsToItemIds": ap_ids_to_er_ids,
             "itemCounts": item_counts,
             "locationIdsToKeys": location_ids_to_keys,

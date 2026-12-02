@@ -265,7 +265,29 @@ class ERItemData:
             if options.dlc_start and self.base_name == "Starlight Shards": return ItemClassification.filler
             if options.scadu_at_priority and options.important_at_priority_only and self.scadu: return ItemClassification.progression
             
-        if self.painting and any("Random Locations" in g for g in options.priority_location_groups.unconverted_groups):
+        def is_prio(name: str, loc: List[str]):
+            if self.name == name:
+                for l in loc:
+                    if l in options.priority_location_groups.value:
+                        return True
+            return False
+        
+        if (is_prio("Spirit Jellyfish Ashes", ["MotG/(SR): Primal Glintstone Blade - in chest underground behind jellyfish seal"])
+            or is_prio("\"Homing Instinct\" Painting", ["LG/SR: Incantation Scarab - \"Homing Instinct\" Painting reward to NW"])
+            or is_prio("\"Redmane\" Painting", ["DB/MEE: Ash of War: Rain of Arrows - \"Redmane\" Painting reward down hidden cliff E of MEE"])
+            or is_prio("\"Prophecy\" Painting", ["WP/CP: Warhawk Ashes - \"Prophecy\" Painting reward to N"])
+            or is_prio("\"Resurrection\" Painting", [
+                "LL/BCM: Juvenile Scholar Cap - \"Resurrection\" Painting reward to S by graves",
+                "LL/BCM: Juvenile Scholar Robe - \"Resurrection\" Painting reward to S by graves",
+                "LL/BCM: Larval Tear - \"Resurrection\" Painting reward to S by graves"])
+            or is_prio("\"Champion's Song\" Painting", ["AP/RP: Harp Bow - \"Champion's Song\" Painting reward to S top of grave steps"])
+            or is_prio("\"Flightless Bird\" Painting", ["AP/(DWV): Fire's Deadly Sin - \"Flightless Bird\" Painting reward S from boss"])
+            or is_prio("\"Sorcerer\" Painting", ["MotG/SR: Greathood - Painting reward NW of SR on bridge"])
+            or is_prio("\"Incursion\" Painting", ["GP/BG: Serpent Crest Shield - painting reward SE of BG"])
+            or is_prio("\"The Sacred Tower\" Painting", ["RB/NNM: Spiraltree Seal - \"The Sacred Tower\" Painting reward SW of NNM"])
+            or is_prio("\"Domain of Dragons\" Painting", ["JP/JPM: Rock Heart - \"Domain of Dragons\" Painting reward, after first spiritspring head down return path"])
+            # or is_prio(, [])
+            ):
             if (self.is_dlc and options.enable_dlc and not options.add_dlc_items 
                 or not self.is_dlc and not (options.enable_dlc and options.dlc_start)): return ItemClassification.progression
         
