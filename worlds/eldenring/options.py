@@ -572,7 +572,8 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **Map**: Base game Map pillars.
     - **Chest**: Base game Chests.
     - **Scarab**: Base game Scarabs.
-    - **Painting**: Paintings, not the rewards.
+    - **Painting**: Base game Paintings, not the rewards.
+    - **Drop**: Base game one time enemy drops.
     - **Starlight Shards**: All Base game locations that contain a Starlight Shard.
     - **Seedtree**: Golden Seed trees.
     - **Church**: Sacred Tears.
@@ -587,6 +588,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     - **DLC Chest**: DLC Chests.
     - **DLC Scarab**: DLC Scarabs.
     - **DLC Painting**: DLC Paintings, not the rewards.
+    - **DLC Drop**: DLC one time enemy drops.
     - **Cross**: Scadutree Fragments by Miquella's Crosses.
     - **Fragment**: Other Scadutree Fragments. *Includes enemy dropped ones.*
     - **Revered**: Revered Spirit Ashes. *Includes enemy dropped ones.*
@@ -606,7 +608,7 @@ class ERPriorityLocationGroups(PriorityLocations):
     default = ["Key Items", "DLC Key Items", "Boss Reward", "DLC Boss Reward", "Seedtree", "Map", "DLC Map", "Church", "Cross", "Fragment"]
     valid_keys = ["Chest", "DLC Chest", "Scarab", "DLC Scarab", "Seedtree", "Basin", "Church", "Map", "DLC Map", "Key Items", "DLC Key Items",
         "Fragment", "Cross", "Revered", "Achievement Boss", "DLC Remembrance Boss", "Boss Reward", "DLC Boss Reward",
-        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Forge Reward", "Starlight Shards",
+        "Shop", "DLC Shop", "Spiritspring Stones", "Horns", "Painting", "DLC Painting", "Drop", "DLC Drop", "Forge Reward", "Starlight Shards",
         "Random Groups", "Random Locations Low", "Random Locations Med", "Random Locations High", "Random Locations Extreme"]
     valid_keys_casefold = False
     

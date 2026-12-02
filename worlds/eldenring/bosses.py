@@ -584,7 +584,7 @@ base_bosses = [
     ),
     ERBossInfo("Ancient Dragon Lansseax (AP)", ["Altus Plateau", "Overworld"], 1041520800, 1041520800, # early altus 1037510800   late altus 1041520800
         locations=[
-            "AP/RP: Lansseax's Glaive - boss drop up hill to SW or NE of AC grace"
+            "AP/RP: Lansseax's Glaive - boss drop up hill to SW"
         ]
     ),
     ERBossInfo("Tibia Mariner (AP)", ["Altus Plateau", "Overworld"], 1038520340, 1038520800,

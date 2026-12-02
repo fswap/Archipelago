@@ -465,6 +465,9 @@ class ERLocationData:
         if self.painting:
             if self.dlc: names.append("DLC Painting")
             else: names.append("Painting")
+        if self.drop:
+            if self.dlc: names.append("DLC Drop")
+            else: names.append("Drop")
         
         if self.region_value >= len(region_order) - 21 and self.region_value <= len(region_order):
             names.append("Post Leyndell")
@@ -1686,7 +1689,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("AP/PR: Budding Cave Moss x4 - by NE doorway", "Budding Cave Moss x4", key="603652,0:1036527020::", targets=('lot:1036520020')),
         ERLocationData("AP/PR: Nascent Butterfly - hidden behind boards next to underground entrance", "Nascent Butterfly", key="603652,0:1036527030::", targets=('lot:1036520030')),
         
-        ERLocationData("AP/RP: Lansseax's Glaive - boss drop up hill to SW or NE of AC grace", "Lansseax's Glaive", key="603751,0:0000530300::", altboss=True, dragonboss=True, targets=('lot:30300')),
+        ERLocationData("AP/RP: Lansseax's Glaive - boss drop up hill to SW", "Lansseax's Glaive", key="603751,0:0000530300::", altboss=True, dragonboss=True, targets=('lot:30300')),
         
         ERLocationData("AP/AC: Ash of War: Sacred Order - scarab to NW", "Ash of War: Sacred Order", key="603751,0:0000540300::", scarab=True, targets=('lot:40300')),
         ERLocationData("AP/AC: Smithing Stone [5] - to NE between broken carriages", "Smithing Stone [5]", key="603751,0:1037517000::", targets=('lot:1037510000')),
@@ -6134,12 +6137,14 @@ location_name_groups: Dict[str, Set[str]] = {
     "DLC Chest": set(),
     "DLC Scarab": set(),
     "DLC Painting": set(),
+    "DLC Drop": set(),
     "Furnace Golem": set(),
     "Hostile NPC Rewards": set(),
     "Friendly NPC Rewards": set(),
     "Chest": set(),
     "Scarab": set(),
     "Painting": set(),
+    "Drop": set(),
     "Starlight Shards": set(),
     "Shop": set(),
     "Out of the Way": set(),
