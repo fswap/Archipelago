@@ -313,7 +313,7 @@ class EldenRing(World):
         self.dlc_enabled = self.options.enable_dlc and not (not self.options.dlc_start and self.options.add_dlc_items)
         self.base_enabled = not (self.dlc_enabled and self.options.dlc_start)
         if not self.dlc_enabled or not self.base_enabled:
-            self.options.separate_progression.value = False
+            self.options.separate_progression.value = 0
             self.options.final_boss_order.value = 0
         
         self.created_regions = set()
@@ -1577,12 +1577,12 @@ class EldenRing(World):
             self._add_location_rule([
                 "LL/(CFT): Cannon of Haima - in chest atop tower, requires using Erudition gesture while wearing any Glintstone Crown",
                 "LL/(CFT): Gavel of Haima - in chest atop tower, requires using Erudition gesture while wearing any Glintstone Crown",
-                ],lambda state: #state.has("Erudition", self.player) and
+                ],lambda state: state.has("Academy Glintstone Key (Thops)", self.player) and
                 (state.has("Twinsage Glintstone Crown", self.player) or state.has("Olivinus Glintstone Crown", self.player) or
                 state.has("Lazuli Glintstone Crown", self.player) or state.has("Karolos Glintstone Crown", self.player) or
                 state.has("Witch's Glintstone Crown", self.player)))
         
-            #self._add_location_rule("LL/(CT): Memory Stone - top of tower, requires Erudition gesture", "Erudition")
+            self._add_location_rule("LL/(CT): Memory Stone - top of tower, requires Erudition gesture", "Academy Glintstone Key (Thops)")
             
             # MotG/SR spirit summon item
             self._add_location_rule(["MotG/(SR): Primal Glintstone Blade - in chest underground behind jellyfish seal"
@@ -2172,16 +2172,14 @@ class EldenRing(World):
         if self.base_enabled:
             # MARK: Varré
             
-            self._add_location_rule([ "LL/(RC): Festering Bloody Finger x5 - talk to Varré after obtaining Godrick's Great Rune",
-            ], "Godrick's Great Rune")
+            self._add_location_rule("LL/(RC): Festering Bloody Finger x5 - talk to Varré after obtaining Godrick's Great Rune", "Godrick's Great Rune")
             
             self._add_location_rule([ 
                 "AP/(WbR): Great Stars - invade Magus",
                 "AP/(WbR): Somber Smithing Stone [6] - invade Magus"
             ], lambda state: self._has_bloody_finger(state))
             
-            self._add_location_rule([ "LL/(RC): Lord of Blood's Favor - talk to Varré after invading Magnus in AP",
-            ], lambda state: self._can_go_to(state, "Altus Plateau"))
+            self._add_location_rule("LL/(RC): Lord of Blood's Favor - talk to Varré after invading Magnus in AP", lambda state: self._can_go_to(state, "Altus Plateau"))
             
             self._add_location_rule([ 
                 "LL/(RC): Pureblood Knight's Medal - talk to Varré after invading Magnus in AP and returning the bloodsoaked Lord of Blood's Favor",
@@ -2211,7 +2209,7 @@ class EldenRing(World):
                 "LL/(RS): Raw Meat Dumpling 3 - in shack when Edgar invades",
                 "LL/(RS): Raw Meat Dumpling 4 - in shack when Edgar invades",
                 "LL/(RS): Raw Meat Dumpling 5 - in shack when Edgar invades",
-                "WP/BS: Banished Knight's Halberd - kill Edgar at Irina's body or at LL/RS"
+                "WP/BS: Banished Knight's Halberd - kill Edgar at Irina's body"
             ], lambda state: self._can_go_to(state, "Weeping Peninsula") and self._can_go_to(state, "Liurnia of The Lakes")
                 and state.has("Irina's Letter", self.player))
             
@@ -2361,6 +2359,13 @@ class EldenRing(World):
                 "DD/PDT: Fia's Hood - kill Fia or after mainboss",
                 "DD/PDT: Fia's Robe - kill Fia or after mainboss",
             ], lambda state: state.has("Cursemark of Death", self.player) and self._can_go_to(state, "Altus Plateau"))
+            
+            # Boggart
+            
+            self._add_location_rule([
+                "LL/BS: Blackguard's Iron Mask - kill Blackguard Boggart",
+                "LL/BS: Iron Ball - kill Blackguard Boggart",
+                ], lambda state: self._can_go_to(state, "Capital Outskirts"))
             
             # MARK: Dung Eater
             
