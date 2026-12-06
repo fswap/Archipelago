@@ -285,7 +285,7 @@ class EldenRing(World):
                         [boss for boss in all_bosses if self._allow_boss_for_rykard(boss) and boss.name != self.rykard_location.name])
             
                 self.invis_assassin_location = self.random.choice([boss for boss in all_bosses 
-                    if self.options.rykard_encounter or boss.name not in [self.rykard_location.name, self.serpent_location.name]])
+                    if (boss.dlc and (self.options.enable_dlc.value or self.options.add_dlc_items.value) or not boss.dlc) and (self.options.rykard_encounter or boss.name not in [self.rykard_location.name, self.serpent_location.name])])
             else:
                 self.rykard_location = default_rykard_location
                 self.serpent_location = default_serpent_location

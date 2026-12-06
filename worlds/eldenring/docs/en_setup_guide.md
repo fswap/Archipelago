@@ -102,6 +102,8 @@ Cosmetic mods can be added with "Merge other mod" before generating mod files in
 
 Compatible dll mods can be added with "Add dll mods" before generating mod files in the randomizer. After adding them, refresh Archipelago data if needed, check all options again if you manually changed any, and run "Randomizer for Archipelago" again. The launcher will be updated to include the mod.
 
+A known fix for EROverlay not working is to add `mem_patch=false` to `randomizer-launcher.me3`
+
 ### Can I set Elden Ring to a language other than English?
 There is partial support for playing in other languages, as in-game messages will not be broken or missing. Still, many item names and messages will appear in English only, especially ones which come from Archipelago.
 
