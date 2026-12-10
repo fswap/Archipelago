@@ -7,7 +7,7 @@ from Options import Choice, DeathLink, DefaultOnToggle, PriorityLocations, Exclu
     
 from .bosses import all_bosses
 from .region_names import region_order, region_order_dlc
-from .item_names import all_item_names
+from .item_names import all_item_names, all_weapons
 
 # MARK: Game Options
 
@@ -18,11 +18,13 @@ class GoalOption(OptionSet):
     achieve your goal. By default, only "Final Boss" and "DLC Final Boss" is
     selected.
     
-    If you want random bosses to be goal bosses you can put 'Random'. 
-    This overwrites all other goal bosses and will be a max of host.yaml goal_bosses_allowed or all_bosses.
-    """
+    Other Goals
+    
+    - **Random**: Picks a random amount of goal bosses, will be less then host.yaml goal_bosses_allowed. *this overwrites normal goal bosses*
+    
+    """# - **Remembrances**: Find all remembrance items to complete your goal, also works with normal goal bosses.
     display_name = "Goal"
-    valid_keys = {type + " Boss" for boss in all_bosses if boss.flag for type in boss.type} | {"Random"}
+    valid_keys = {type + " Boss" for boss in all_bosses if boss.flag for type in boss.type} | {"Random"} # , "Remembrances"
     default = frozenset({"Final Boss", "DLC Final Boss"})
 
 class FinalBossOrder(Choice):
@@ -468,6 +470,24 @@ class AddRandomWeaponDrops(DefaultOnToggle):
     """Add random weapon drops into the itempool."""
     display_name = "Add Random Weapon Drops"
 
+class WeaponBanList(OptionSet):
+    """Choose what weapons you want banned.
+    They get replaced with an unbanned weapon.
+    
+    You can find all weapon groups [here](https://github.com/fswap/Archipelago/blob/er/worlds/eldenring/docs/en_weapon_groups.md).
+    """
+    display_name = "Weapon Ban List"
+    valid_keys = {w for w in all_weapons} | {
+        "Melee", "Daggers", "Straight Swords", "Greatswords", "Colossal Swords", "Thrusting Swords", "Heavy Thrusting Swords", "Curved Swords",
+        "Curved Greatswords", "Katanas", "Twinblades", "Hammers", "Great Hammers", "Flails", "Axes", "Greataxes", "Spears", "Great Spears",
+        "Halberds", "Reapers", "Whips", "Fists", "Claws", "Colossal Weapons", "Torches",
+        "Shield", "Small Shields", "Medium Shields", "Greatshields",
+        "Catalysts", "Glintstone Staffs", "Sacred Seals",
+        "Ranged", "Light Bows", "Bows", "Greatbows", "Crossbows", "Ballistas",
+        "Hand-to-Hands", "Perfume Bottles", "Thrusting Shields", "Throwing Blades", "Backhand Blades", "Great Katanas", "Light Greatswords", "Beast Claws"}
+        
+    default = frozenset({})
+
 class SnowFast(Toggle):
     """Adds Mountaintops of the Giants shortcuts for faster traversal."""
     display_name = "Add Shortcuts in Mountaintops for Faster Traversal"
@@ -869,6 +889,7 @@ class EROptions(PerGameCommonOptions):
     no_equip_load: NoEquipLoadOption
     reduce_non_somber_upgrade_cost: ReduceNonSomberUpgradeCost
     random_drops: AddRandomWeaponDrops
+    weapon_ban_list: WeaponBanList
     snowfast: SnowFast
     auto_equip: AutoEquipOption
     auto_upgrade: AutoUpgradeOption
@@ -939,6 +960,7 @@ option_groups = [
         NoEquipLoadOption,
         ReduceNonSomberUpgradeCost,
         AddRandomWeaponDrops,
+        WeaponBanList,
         SnowFast,
         AutoEquipOption,
         AutoUpgradeOption,

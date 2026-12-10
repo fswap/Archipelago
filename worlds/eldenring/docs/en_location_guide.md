@@ -2,14 +2,14 @@
 
 [Game Guide](./en_Elden_Ring.md) | [Setup Guide](./en_setup_guide.md) | [Region Guide](./en_region_guide.md) | Location Guide | [Goal Bosses Guide](./en_goal_bosses_guide.md)
 
-## Understanding the Acronyms
+## How to Undertand the Acronyms
 
-### What a location looks like 
-`region acronym` **/** `grace or landmark acronym` **:** 
+### How a Description is Built 
+`region acronym` **/** `grace or landmark acronym` or `(within landmark/location acronym)`**:** 
 <br>`original item` **-** `a landmark or descriptor` *(ex: scarab, boss drop)*
-<br>then a `direction from a grace or landmark` or a `very brief description to find location`
+<br>then a `direction from a grace or landmark` or a `very brief description to find the location`
 
-Look up acronyms in the [Region Guide](./en_region_guide.md).
+You can look up acronyms in the [Region Guide](./en_region_guide.md).
 
 ### Examples
 * **CL/ACHN: Ash of War: Lifesteal Fist - scarab to N**

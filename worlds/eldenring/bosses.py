@@ -295,7 +295,7 @@ base_bosses = [
             "LL/(ME): Flame of the Fell God - boss drop Evergaol"
         ]
     ),
-    ERBossInfo("Night's Cavalry (LL/GTB)", ["Liurnia of The Lakes", "Overworld"], 1036480340, 1036480800,
+    ERBossInfo("Night's Cavalry (LL/GTB)", ["Liurnia of The Lakes", "Overworld"], 1039430340, 1039430800,
         locations=[
             "LL/GTB: Ash of War: Ice Spear - night boss drop to SE"
         ]
@@ -306,7 +306,7 @@ base_bosses = [
             "LL/AS: Skeletal Bandit Ashes - boss drop SE of AS"
         ]
     ),
-    ERBossInfo("Night's Cavalry (LL/BC)", ["Liurnia of The Lakes", "Overworld"], 1039430340, 1039430800,
+    ERBossInfo("Night's Cavalry (LL/BC)", ["Liurnia of The Lakes", "Overworld"], 1036480340, 1036480800,
         locations=[
             "LL/BC: Nightrider Glaive - night boss drop S of BC",
             "LL/BC: Ash of War: Giant Hunt - night boss drop S of BC"

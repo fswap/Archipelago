@@ -14,6 +14,7 @@ from worlds.generic.Rules import CollectionRule, ItemRule, add_rule, add_item_ru
 
 from .bosses import ERBossInfo, all_bosses, base_bosses, dlc_bosses, default_rykard_location, default_serpent_location, default_invis_assassin_location, all_boss_locations_dictionary, boss_name_to_data
 from .items import ERItem, ERItemData, ERItemCategory, filler_item_names_dlc, filler_item_names_vanilla, item_descriptions, item_table, item_name_groups, soft_logic_item
+from .item_names import all_weapons
 from .locations import ERLocation, ERLocationData, location_tables, location_descriptions, location_dictionary, location_name_groups, dupable_locations
 from .region_names import region_order, region_order_dlc
 from .options import EROptions, EnableDLC, option_groups, shard_list
@@ -194,6 +195,7 @@ class EldenRing(World):
     all_duplicate_locations: Set[str] = set()
     all_starting_items: list[int] = []
     starting_inventory: list[str] = [] # start inv from options
+    other_goal: Set[str] = set()
     goal_bosses: list[ERBossInfo] = []
     boss_scaling: Dict[int, int] = {}
     dupe_location_dictionary: Dict[str, ERLocationData] = {}
@@ -237,6 +239,7 @@ class EldenRing(World):
         self.prio_in_region = {}
         self.all_starting_items = []
         self.starting_inventory = []
+        self.other_goal = set()
         self.goal_bosses = []
         self.boss_scaling = {}
         self.dupe_location_dictionary = {}
@@ -414,7 +417,8 @@ class EldenRing(World):
                               f"priority locations, less than 50 required. Add groups to priority_location_groups.")
         
         m_goal_bosses = self._goal_bosses()
-        if len(m_goal_bosses) == 0:
+        if "Remembrances" in self.other_goal: self.options.remembrances_at_priority.value = 1
+        if len(m_goal_bosses) == 0 and len(self.other_goal) == 0:
             raise OptionError(f"EldenRing {self.player_name} has no Goal set.")
         if self.options.exclude_dungeon.value: # exclude dungeon bosses
             m_goal_bosses = [boss for boss in m_goal_bosses if not boss.dungeon]
@@ -429,23 +433,28 @@ class EldenRing(World):
         
         if self.dlc_enabled: # if dlc not excluded, add dlc bosses
             self.goal_bosses += [boss for boss in m_goal_bosses if boss in dlc_bosses]
-        elif len([boss for boss in m_goal_bosses if boss in base_bosses]) == 0: # dlc disabled, is there a base game boss?
+        elif len([boss for boss in m_goal_bosses if boss in base_bosses]) == 0 and len(self.other_goal) == 0: # dlc disabled, is there a base game boss?
             raise OptionError(f"Player {self.player_name} has no boss goals in Base Game but has DLC disabled.")
         
         if self.base_enabled:
             self.goal_bosses += [boss for boss in m_goal_bosses if boss in base_bosses]
-        elif len([boss for boss in m_goal_bosses if boss in dlc_bosses]) == 0: # dlc only, is there a dlc boss?
+        elif len([boss for boss in m_goal_bosses if boss in dlc_bosses]) == 0 and len(self.other_goal) == 0: # dlc only, is there a dlc boss?
             raise OptionError(f"Player {self.player_name} has no boss goals in DLC but is doing DLC Only.")
         else: # if dlc only no separate_prog
-            self.options.separate_progression.value = False
+            self.options.separate_progression.value = 0
         
-        if self.dlc_enabled and self.base_enabled and len([boss for boss in m_goal_bosses if boss in base_bosses + dlc_bosses]) == 0: # is there a goal boss?
+        if self.dlc_enabled and self.base_enabled and len([boss for boss in m_goal_bosses if boss in base_bosses + dlc_bosses]) == 0 and len(self.other_goal) == 0: # is there a goal boss?
             raise OptionError(f"Player {self.player_name} no valid Goal bosses, please set a valid Goal boss.")
         
         for i in self.options.start_inventory.value:
             for _ in range(self.options.start_inventory.value[i]):
                 self.starting_inventory.append(i)
         self.options.start_inventory.value = {} # remove so items aren't precollected
+        
+        for g in self.options.weapon_ban_list.value.copy(): # parse groups to weapons
+            if g in item_name_groups:
+                self.options.weapon_ban_list.value.remove(g)
+                self.options.weapon_ban_list.value.update(item_name_groups[g])
     
     def _allow_boss_for_rykard(self, boss: ERBossInfo) -> bool:
         """Returns whether boss is a valid location for Rykard in this seed."""
@@ -768,6 +777,11 @@ class EldenRing(World):
     def create_items(self) -> None:
         # Gather all default items on randomized locations
         self.itempool = []
+        valid_weapons = [w for w in all_weapons if w not in self.options.weapon_ban_list.value 
+                        and (item_table[w].is_dlc and self.options.enable_dlc
+                            or not item_table[w].is_dlc and not item_table[w].is_tp_dlc and (self.base_enabled or self.options.add_base_items)
+                            or item_table[w].is_tp_dlc and self.options.enable_tp_dlc)
+                        and (item_table[w].weapon_inject and self.options.random_drops or not item_table[w].weapon_inject)]
         num_required_extra_items = 0
         for location in cast(List[ERLocation], self.multiworld.get_unfilled_locations(self.player)):
             if not self._location_status(location.name).is_randomized:
@@ -779,6 +793,11 @@ class EldenRing(World):
             if item.should_skip(self.options):
                 num_required_extra_items += 1
             else:
+                if item.name in self.options.weapon_ban_list.value and ItemClassification.progression not in item.classification:
+                    # remove this weapon and replace it with a non banned one
+                    default_item_name = self.random.choice(valid_weapons)
+                    print(default_item_name)
+                
                 new_item = self.create_item(default_item_name)
                 if not location.data.dlc:
                     self.itempool.append(new_item)
@@ -1543,7 +1562,8 @@ class EldenRing(World):
             if not self.options.enemy_rando: # boss rules
                 if self.soft_logic_enabled:
                     self._add_entrance_rule("Stormveil Start", lambda state: state.has("Margit's Shackle", self.player) or state.has(soft_logic_item, self.player))
-                    self._add_entrance_rule("Mohgwyn Palace", lambda state: state.has("Mohg's Shackle", self.player) and state.has("Purifying Crystal Tear", self.player) or state.has(soft_logic_item, self.player))
+                    self._add_entrance_rule("Mohgwyn Palace", lambda state: state.has("Mohg's Shackle", self.player) 
+                        and state.has("Purifying Crystal Tear", self.player) and state.has("Flask of Wondrous Physick", self.player) or state.has(soft_logic_item, self.player))
                     if not self.options.rykard_encounter:
                         self._add_location_rule(["VM/AP: Rykard's Great Rune - mainboss drop", "VM/AP: Remembrance of the Blasphemous - mainboss drop"], 
                                                 lambda state: state.has("Serpent-Hunter", self.player) or state.has(soft_logic_item, self.player))
@@ -3229,8 +3249,11 @@ class EldenRing(World):
     
     def _goal_bosses(self) -> list[ERBossInfo]:
         """Returns all the bosses that are goals for this run."""
+        for name in self.options.goal:
+            if not name.endswith(" Boss"):
+                self.other_goal.add(name)
         result = []
-        if "Random" in self.options.goal:
+        if "Random" in self.other_goal:
             if self.base_enabled:
                 allowed_base = [boss for boss in base_bosses if boss.flag != None and not boss.missable]
                 result += self.multiworld.random.sample(allowed_base, self.multiworld.random.randint(1,min(int(self.settings.goal_bosses_allowed/1.5), len(allowed_base))))
@@ -3239,17 +3262,23 @@ class EldenRing(World):
                 result += self.multiworld.random.sample(allowed_dlc, self.multiworld.random.randint(1,min(int(self.settings.goal_bosses_allowed/3), len(allowed_dlc))))
         else:
             for name in self.options.goal:
-                assert name.endswith(" Boss")
-                goal_type = name[:-len(" Boss")]
-                boss = [boss for boss in all_bosses if goal_type in boss.type and boss.flag != None and not boss.missable]
-                assert boss
-                # no dupe bosses
-                [result.append(b) for b in boss if b not in result]
+                if name.endswith(" Boss"):
+                    goal_type = name[:-len(" Boss")]
+                    boss = [boss for boss in all_bosses if goal_type in boss.type and boss.flag != None and not boss.missable]
+                    assert boss
+                    # no dupe bosses
+                    [result.append(b) for b in boss if b not in result]
         return result
     
     def _is_complete(self, state: CollectionState) -> bool:
         """Whether the given state has achieved the victory condition."""
-        return all(self._can_get(state, next(iter(boss.locations))) for boss in self.goal_bosses if len(boss.locations) != 0) # ignore bosses with no locations
+        goal_state = True
+        if "Remembrances" in self.other_goal:
+            goal_state = goal_state and state.has_all([item for item in item_table if item_table[item].remembrance and 
+                (item_table[item].is_dlc and self.options.enable_dlc or not item_table[item].is_dlc and self.base_enabled or self.options.add_base_items)], self.player)
+        if len(self.goal_bosses) != 0:   
+            goal_state = goal_state and all(self._can_get(state, next(iter(boss.locations))) for boss in self.goal_bosses if len(boss.locations) != 0) # ignore bosses with no locations
+        return goal_state
     
     def write_spoiler(self, spoiler_handle: TextIO) -> None:
         text = ""
@@ -3715,6 +3744,7 @@ class EldenRing(World):
                 "no_equip_load": self.options.no_equip_load.value,
                 "reduce_non_somber_upgrade_cost": self.options.reduce_non_somber_upgrade_cost.value,
                 "random_drops": self.options.random_drops.value,
+                "weapon_ban_list": self.options.weapon_ban_list.value,
                 "snowfast": self.options.snowfast.value,
                 "auto_equip": self.options.auto_equip.value,
                 "auto_upgrade": self.options.auto_upgrade.value,

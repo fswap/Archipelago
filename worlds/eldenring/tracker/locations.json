@@ -16731,10 +16731,10 @@
     ]
   },
   {
-    "name": "DD/TNEC: Smithing Stone [6] - to NE on root behind tilled structure",
+    "name": "DD/TNEC: Smithing Stone [6] - to NE on root behind tilted structure",
     "sections": [
       {
-        "name": "DD/TNEC: Smithing Stone [6] - to NE on root behind tilled structure"
+        "name": "DD/TNEC: Smithing Stone [6] - to NE on root behind tilted structure"
       }
     ],
     "map_locations": [
@@ -16860,10 +16860,10 @@
     ]
   },
   {
-    "name": "DD/TNEC: Somber Smithing Stone [6] - way to N in a tilled structure",
+    "name": "DD/TNEC: Somber Smithing Stone [6] - way to N in a tilted structure",
     "sections": [
       {
-        "name": "DD/TNEC: Somber Smithing Stone [6] - way to N in a tilled structure"
+        "name": "DD/TNEC: Somber Smithing Stone [6] - way to N in a tilted structure"
       }
     ],
     "map_locations": [
@@ -17073,10 +17073,10 @@
     ]
   },
   {
-    "name": "DD/TNEC: Smithing Stone [5] - to NE on tilled structure",
+    "name": "DD/TNEC: Smithing Stone [5] - to NE on tilted structure",
     "sections": [
       {
-        "name": "DD/TNEC: Smithing Stone [5] - to NE on tilled structure"
+        "name": "DD/TNEC: Smithing Stone [5] - to NE on tilted structure"
       }
     ],
     "map_locations": [
@@ -17106,10 +17106,10 @@
     ]
   },
   {
-    "name": "DD/TNEC: Mausoleum Soldier Ashes - way to N on the N most ledge behind tilled structure",
+    "name": "DD/TNEC: Mausoleum Soldier Ashes - way to N on the N most ledge behind tilted structure",
     "sections": [
       {
-        "name": "DD/TNEC: Mausoleum Soldier Ashes - way to N on the N most ledge behind tilled structure"
+        "name": "DD/TNEC: Mausoleum Soldier Ashes - way to N on the N most ledge behind tilted structure"
       }
     ],
     "map_locations": [
@@ -33603,10 +33603,10 @@
     ]
   },
   {
-    "name": "MH/HC: Flaming Bolt x10 - to E up ladder, S up branch item 2",
+    "name": "MH/HT: Flaming Bolt x10 - to E up ladder, S up branch item 2",
     "sections": [
       {
-        "name": "MH/HC: Flaming Bolt x10 - to E up ladder, S up branch item 2"
+        "name": "MH/HT: Flaming Bolt x10 - to E up ladder, S up branch item 2"
       }
     ],
     "map_locations": [
@@ -33618,10 +33618,10 @@
     ]
   },
   {
-    "name": "MH/HC: Numen's Rune - to E up ladder, S up branch item 1",
+    "name": "MH/HT: Numen's Rune - to E up ladder, S up branch item 1",
     "sections": [
       {
-        "name": "MH/HC: Numen's Rune - to E up ladder, S up branch item 1"
+        "name": "MH/HT: Numen's Rune - to E up ladder, S up branch item 1"
       },
       {
         "name": "MH/HTP: Smithing Stone [7] - to NE on a bridge by the elevator"
@@ -37749,10 +37749,10 @@
     ]
   },
   {
-    "name": "CHG/CHG: Gravebird Ashes - to W, after spirit spring",
+    "name": "CHG/CHG: Gravebird Ashes - to W, after spiritspring",
     "sections": [
       {
-        "name": "CHG/CHG: Gravebird Ashes - to W, after spirit spring"
+        "name": "CHG/CHG: Gravebird Ashes - to W, after spiritspring"
       }
     ],
     "map_locations": [
@@ -37842,10 +37842,10 @@
     ]
   },
   {
-    "name": "CHG/CHG: Tibia's Cookbook - enemy drop to SW in river",
+    "name": "CHG/CHG: Tibia's Cookbook - enemy drop to SE in river",
     "sections": [
       {
-        "name": "CHG/CHG: Tibia's Cookbook - enemy drop to SW in river"
+        "name": "CHG/CHG: Tibia's Cookbook - enemy drop to SE in river"
       }
     ],
     "map_locations": [
@@ -37887,10 +37887,10 @@
     ]
   },
   {
-    "name": "CHG/CHG: Grave Glovewort [9] - to NE by large grave",
+    "name": "CHG/CHG: Grave Glovewort [9] - to E by large grave",
     "sections": [
       {
-        "name": "CHG/CHG: Grave Glovewort [9] - to NE by large grave"
+        "name": "CHG/CHG: Grave Glovewort [9] - to E by large grave"
       }
     ],
     "map_locations": [
@@ -44460,13 +44460,13 @@
     ]
   },
   {
-    "name": "AW/DF: Great Grave Glovewort - to SW, up on right cliff next to medium tree",
+    "name": "AW/DF: Great Grave Glovewort - to SE, up on right cliff next to medium tree",
     "sections": [
       {
-        "name": "AW/DF: Great Grave Glovewort - to SW, up on right cliff next to medium tree"
+        "name": "AW/DF: Great Grave Glovewort - to SE, up on right cliff next to medium tree"
       },
       {
-        "name": "AW/DF: Swollen Grape - enemy drop to SW, E enemy"
+        "name": "AW/DF: Swollen Grape - enemy drop to SE, E enemy"
       }
     ],
     "map_locations": [
@@ -44478,10 +44478,10 @@
     ]
   },
   {
-    "name": "AW/DF: Swollen Grape - enemy drop to SW, W enemy",
+    "name": "AW/DF: Swollen Grape - enemy drop to SE, W enemy",
     "sections": [
       {
-        "name": "AW/DF: Swollen Grape - enemy drop to SW, W enemy"
+        "name": "AW/DF: Swollen Grape - enemy drop to SE, W enemy"
       }
     ],
     "map_locations": [
