@@ -5,6 +5,12 @@ Run       python generate.py   need yaml in players
 Or        python launcher.py   so you can gen template options
 fuzzer    python fuzz.py -r 50 -j 16 -g eldenring -n 1-2 --dump-ignored -m fuzz.yaml
 
+the fuzzer likes to ban every weapon, use this fuzz.yaml
+`
+EldenRing:
+  weapon_ban_list: {}
+`
+
 python launcher.py "Build APWorlds" -- "Elden Ring" 
 
 

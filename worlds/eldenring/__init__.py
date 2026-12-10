@@ -17,7 +17,7 @@ from .items import ERItem, ERItemData, ERItemCategory, filler_item_names_dlc, fi
 from .item_names import all_weapons
 from .locations import ERLocation, ERLocationData, location_tables, location_descriptions, location_dictionary, location_name_groups, dupable_locations
 from .region_names import region_order, region_order_dlc
-from .options import EROptions, EnableDLC, option_groups, shard_list
+from .options import EROptions, option_groups, shard_list
 from .presets import er_options_presets
 from .tracker import location_icon_coords, map_page_index, tracker_zip_has_json, image_zip_md5s
 from Options import OptionError, Option
@@ -782,6 +782,7 @@ class EldenRing(World):
                             or not item_table[w].is_dlc and not item_table[w].is_tp_dlc and (self.base_enabled or self.options.add_base_items)
                             or item_table[w].is_tp_dlc and self.options.enable_tp_dlc)
                         and (item_table[w].weapon_inject and self.options.random_drops or not item_table[w].weapon_inject)]
+        if len(valid_weapons) == 0: raise OptionError(f"EldenRing {self.player_name} has banned every single weapon lmao.")
         num_required_extra_items = 0
         for location in cast(List[ERLocation], self.multiworld.get_unfilled_locations(self.player)):
             if not self._location_status(location.name).is_randomized:
@@ -796,7 +797,6 @@ class EldenRing(World):
                 if item.name in self.options.weapon_ban_list.value and ItemClassification.progression not in item.classification:
                     # remove this weapon and replace it with a non banned one
                     default_item_name = self.random.choice(valid_weapons)
-                    print(default_item_name)
                 
                 new_item = self.create_item(default_item_name)
                 if not location.data.dlc:
