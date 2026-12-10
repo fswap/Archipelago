@@ -451,10 +451,14 @@ class EldenRing(World):
                 self.starting_inventory.append(i)
         self.options.start_inventory.value = {} # remove so items aren't precollected
         
-        for g in self.options.weapon_ban_list.value.copy(): # parse groups to weapons
-            if g in item_name_groups:
-                self.options.weapon_ban_list.value.remove(g)
-                self.options.weapon_ban_list.value.update(item_name_groups[g])
+        if "Random" in self.options.weapon_ban_list.value:
+            self.options.weapon_ban_list.value.clear() # maybe ban 0-75% of a random sample of base and another sample of DLC, so there isnt a rare chance of all dlc weapons being banned
+            self.options.weapon_ban_list.value.update(self.random.sample(all_weapons, self.random.randint(0, round(len(all_weapons)*0.75))))
+        else:
+            for g in self.options.weapon_ban_list.value.copy(): # parse groups to weapons
+                if g in item_name_groups:
+                    self.options.weapon_ban_list.value.remove(g)
+                    self.options.weapon_ban_list.value.update(item_name_groups[g])
     
     def _allow_boss_for_rykard(self, boss: ERBossInfo) -> bool:
         """Returns whether boss is a valid location for Rykard in this seed."""

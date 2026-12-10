@@ -477,7 +477,7 @@ class WeaponBanList(OptionSet):
     You can find all weapon groups [here](https://github.com/fswap/Archipelago/blob/er/worlds/eldenring/docs/en_weapon_groups.md).
     """
     display_name = "Weapon Ban List"
-    valid_keys = {w for w in all_weapons} | {
+    valid_keys = {w for w in all_weapons} | { "Random",
         "Melee", "Daggers", "Straight Swords", "Greatswords", "Colossal Swords", "Thrusting Swords", "Heavy Thrusting Swords", "Curved Swords",
         "Curved Greatswords", "Katanas", "Twinblades", "Hammers", "Great Hammers", "Flails", "Axes", "Greataxes", "Spears", "Great Spears",
         "Halberds", "Reapers", "Whips", "Fists", "Claws", "Colossal Weapons", "Torches",

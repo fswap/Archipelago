@@ -56,3 +56,6 @@
 - Greatbows
 - Crossbows
 - Ballistas
+
+## Other
+- Random: *bans a random amount of weapons*
