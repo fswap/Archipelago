@@ -577,12 +577,10 @@ class EarlyLegacyDungeonsEarly(Toggle):
 # MARK: Priority Stuff
     
 class ERPriorityLocationGroups(PriorityLocations):
-    """Prevent these location types from having an unimportant item.
+    """Make these groups of locations the only ones that can contain progression items; Progression is excluded from non priority locations. 
+    This does nothing if important_at_priority_only is off.
     
-    If you add more priority locations then progression items, random priority locations will contain normal items.
-    Otherwise your world would contain a lot of other worlds progression.
-    
-    You can also add locations to default AP priority_locations option and it'll work for ER priority handling.
+    You can also add individual locations to default AP priority_locations option and it'll work for ER priority handling.
     
     Base Game
     - **Achievement Boss**: Base game Achievement bosses.
@@ -638,20 +636,20 @@ class ERPriorityLocationGroups(PriorityLocations):
         self.unconverted_groups = self.value
     
 class ERImportantAtPriorityOnly(DefaultOnToggle):
-    """Should important items be only at priority locations.
+    """Makes progression items be excluded from non priority locations. Priority locations are defined by priority_location_groups.
     
-    Creates extra locations at priority locations to contain all important items.
+    Makes sure there are at minimum the same amount of priority locations as progression items within your game.
+    This process can fail and cause a fill error if there are to few locations and not enough extra could be created, you need to add more locations.
+    
     If there are no priority locations in the starting region one will be added.
     Base: "LG/(SGr): Finger Severer - beside grace"
     DLC: "GP/TPC: Scadutree Fragment - by cross"
-    
-    Generator likes to fail if there is to little priority locations, add more if it fails."""
+    """
     display_name = "Important at Priority Only"
     
 class ERImportantAtPriorityEarly(Range):
     """
-    Needs Important at Priority Only On.
-    Does nothing if there are tons of Priority Locations.
+    Requires important_at_priority_only on.
     
     Make extra generated locations appear more early game (Limgrave, Weeping, Liurnia, Stormveil and Raya Lucaria).
     If starting in DLC (Gravesite, Belurat, Dragon Pit and Ensis).
@@ -667,40 +665,41 @@ class ERImportantAtPriorityEarly(Range):
     default = 1
 
 class OtherWorldUsefulAtPriority(DefaultOnToggle):
-    """Should other worlds useful items place only at priority locations.
-    You probaly don't want this off, but also can cause gen fails due to lots of item rules."""
+    """Should other worlds useful items be excluded from non priority locations.
+    You don't want this off unless others are ok with it, but can also cause fill errors due to lots of item rules."""
     display_name = "Other World Useful At Priority"
 
 class NoFillerAtPriority(Toggle):
-    """Don't place ER filler items at Priority locations, you'll find ER weapons and armor more often."""
+    """Don't place ER filler items at ER priority locations, you'll find ER weapons and armor more often."""
     display_name = "No Filler At Priority"
+    # visibility = Visibility.none # should just remove this option tbh
 
 class FlaskUpgradesAtPriority(DefaultOnToggle):
-    "Should flask upgrades be randomized to important locations."
+    "Should flask upgrades be excluded from non priority locations."
     display_name = "Flask Upgrades at Priority"
     
 class WhetbladesAtPriority(Toggle):
-    "Should whetblades be randomized to important locations."
+    "Should whetblades be excluded from non priority locations."
     display_name = "Whetblades at Priority"
     
 class ScaduAtPriority(DefaultOnToggle):
-    "Should scadu fragments be randomized to important locations."
+    "Should scadutree fragments be excluded from non priority locations."
     display_name = "Scadutree Fragments at Priority"
 
 class TalismanPouchesAtPriority(DefaultOnToggle):
-    "Should talisman pouches be randomized to important locations."
+    "Should talisman pouches be excluded from non priority locations."
     display_name = "Talisman Pouches at Priority"
 
 class CrystalTearsAtPriority(Toggle):
-    "Should Wondrous Physick tears be randomized to important locations."
+    "Should Wondrous Physick tears be excluded from non priority locations."
     display_name = "Crystal Tears at Priority"
 
 class MemoryStonesAtPriority(Toggle):
-    "Should memory stones be randomized to important locations."
+    "Should memory stones be excluded from non priority locations."
     display_name = "Memory Stones at Priority"
 
 class RemembrancesAtPriority(Toggle):
-    "Should remembrances be randomized to important locations."
+    "Should remembrances be excluded from non priority locations."
     display_name = "Remembrances at Priority"
 
 # MARK: Excludes and Behavior
