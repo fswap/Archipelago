@@ -18,6 +18,8 @@ python launcher.py "Build APWorlds" -- "Elden Ring"
 
 - TODO -
 
+post stormveil exclude group/option
+
 update some bosses to only be themselfs, ex maliketh is farum end boss
 
 finish region descriptions

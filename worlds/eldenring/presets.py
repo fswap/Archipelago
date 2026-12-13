@@ -10,11 +10,11 @@ from .options import GoalOption, FinalBossOrder, KeyItemShards, ExcludeDungeonBo
         DungeonSweep,\
         MaterialRando,\
         RandomizeStartingLoadout, RandomizeStartingKeepsakes,\
-        RequireOneHandedStartingWeapons, RemoveWeaponAndSpellRequirements, NoEquipLoadOption, ReduceNonSomberUpgradeCost, AddRandomWeaponDrops,\
+        RequireOneHandedStartingWeapons, RemoveWeaponAndSpellRequirements, NoEquipLoadOption, ReduceNonSomberUpgradeCost, WeaponBanList, AddRandomWeaponDrops,\
         SnowFast,\
         AutoEquipOption, AutoUpgradeOption,\
         DeathLink, DeathLinkAmnesty,\
-        TotalTrapCount,\
+        TrapsInShop, TotalTrapCount,\
         NGPlusTrapChance, StatusTrapChance, BlindnessTrapChance, BlizzardTrapChance, HeavyTrapChance,\
         EnableTarnishedPack, EnableDLC,\
         AddDLCItems, AddBaseItems,\

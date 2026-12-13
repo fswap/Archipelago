@@ -1828,7 +1828,9 @@ class EldenRing(World):
         # no runes and remembrances in shops
         for loc in self.multiworld.get_unfilled_locations(self.player):
             if loc.data.shop: 
-                self._add_item_rule(loc.name, lambda item: (item.player != self.player and item.game != "Eldenring") or item.data.runes == None and not item.data.remembrance)
+                self._add_item_rule(loc.name, lambda item: (item.player != self.player and item.game != "Eldenring") 
+                                    or item.data.runes == None and not item.data.remembrance 
+                                    and (self.options.traps_in_shop or ItemClassification.trap not in item.data.classification))
         
         # Rykard and Serpent Rule
         if not self.options.rykard_encounter:
@@ -3734,6 +3736,7 @@ class EldenRing(World):
                 "death_link": self.options.death_link.value,
                 "death_link_amnesty": self.options.death_link_amnesty.value,
                 
+                "traps_in_shop": self.options.traps_in_shop.value,
                 "total_trap_count": self.options.total_trap_count.value,
                 "ngplus_trap_chance": self.options.ngplus_trap_chance.value,
                 "status_trap_chance": self.options.status_trap_chance.value,

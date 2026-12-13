@@ -388,6 +388,11 @@ class DeathLinkAmnesty(Range): # unsupported
 
 # MARK: Traps
 
+class TrapsInShop(Toggle):
+    """Do you want your own traps to appear in your shops.
+    This doesn't effect other peoples traps."""
+    display_name = "Traps in Shop"
+
 class TotalTrapCount(Range):
     """Total amount of traps in the world.
     \nThis can be capped to total filler your world has or 1000 if you're crazy.
@@ -874,6 +879,7 @@ class EROptions(PerGameCommonOptions):
     death_link: DeathLink
     death_link_amnesty: DeathLinkAmnesty
     
+    traps_in_shop: TrapsInShop
     total_trap_count: TotalTrapCount
     ngplus_trap_chance: NGPlusTrapChance
     status_trap_chance: StatusTrapChance

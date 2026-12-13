@@ -1464,7 +1464,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("LL/SeI: Dappled Cured Meat - to SW in camp tent ", "Dappled Cured Meat", key="603641,0:1036417010::", targets=('lot:1036410010')),
         ERLocationData("LL/(SWS): Rune Arc - near grace", "Rune Arc", key="603641,0:1036417020::", targets=('lot:1036410020')),
         ERLocationData("LL/BS: Dexterity-knot Crystal Tear - to SW in basin", "Dexterity-knot Crystal Tear", key="603642,0:0000065220::", basin=True, targets=('lot:1036420000')),
-        ERLocationData("LL/BS: Rya's Necklace - Blackguard Boggart shop after talked to Rya", "Rya's Necklace", key="603643,0:0000400300:100150:", targets=('lot:113000', 'shop:100150')),
+        ERLocationData("LL/BS: Rya's Necklace - Blackguard Boggart shop after talking to Rya", "Rya's Necklace", key="603643,0:0000400300:100150:", targets=('lot:113000', 'shop:100150')),
         ERLocationData("LL/BS: Blackguard's Iron Mask - kill Blackguard Boggart", "Blackguard's Iron Mask", key="603643,0:0000400309::", targets=('lot:113003', 'lot:113013')),
         ERLocationData("LL/BS: Iron Ball - kill Blackguard Boggart", "Iron Ball", key="603643,0:0000400309::", targets=('lot:113002', 'lot:113012')),
         ERLocationData("LL/FRL: Smithing Stone [2] x3 - to S in gazebo", "Smithing Stone [2] x3", key="603643,0:1036437000::", targets=('lot:1036430000')),
