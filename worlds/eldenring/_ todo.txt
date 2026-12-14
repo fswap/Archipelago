@@ -18,6 +18,8 @@ python launcher.py "Build APWorlds" -- "Elden Ring"
 
 - TODO -
 
+make imbued prog deprio and check if they block a prio location to make them prog
+
 post stormveil exclude group/option
 
 update some bosses to only be themselfs, ex maliketh is farum end boss

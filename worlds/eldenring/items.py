@@ -272,7 +272,7 @@ class ERItemData:
             if options.scadu_at_priority and options.important_at_priority_only and self.scadu: return ItemClassification.progression
             
         def is_prio(name: str, loc: List[str]):
-            if self.name == name:
+            if self.base_name == name:
                 for l in loc:
                     if l in options.priority_location_groups.value:
                         return True
@@ -289,6 +289,19 @@ class ERItemData:
             or is_prio("\"Champion's Song\" Painting", ["AP/RP: Harp Bow - \"Champion's Song\" Painting reward to S top of grave steps"])
             or is_prio("\"Flightless Bird\" Painting", ["AP/(DWV): Fire's Deadly Sin - \"Flightless Bird\" Painting reward S from boss"])
             or is_prio("\"Sorcerer\" Painting", ["MotG/SR: Greathood - Painting reward NW of SR on bridge"])
+            or is_prio("Dragon Heart", [
+                "LG/(CDC): Dragonfire - Dragon Communion", "LG/(CDC): Dragonclaw - Dragon Communion",
+                "LG/(CDC): Dragonmaw - Dragon Communion", "CL/(CDC): Glintstone Breath - Dragon Communion",
+                "CL/(CDC): Rotten Breath - Dragon Communion", "CL/(CDC): Dragonice - Dragon Communion",
+                "CL/(CDC): Agheel's Flame - Dragon Communion, kill boss in LG, NW of DBR",
+                "CL/(CDC): Greyoll's Roar - Dragon Communion, kill enemy in CL, W of FF",
+                "CL/(CDC): Ekzykes's Decay - Dragon Communion, kill boss to NW of here",
+                "CL/(CDC): Smarag's Glintstone Breath - Dragon Communion, kill boss in LL, SW of ACC",
+                "CL/(CDC): Magma Breath - Dragon Communion, kill boss in MtG, S of FL",
+                "CL/(CDC): Borealis's Mist - Dragon Communion, kill boss in MotG, N of FCM",
+                "CL/(CDC): Theodorix's Magma - Dragon Communion, kill boss in CS, SE of CF",
+                "JP/GADC: Ghostflame Breath - Grand Dragon Communion"
+            ])
             # or is_prio(, [])
             ):
             if (self.is_dlc and options.enable_dlc and not options.add_dlc_items 

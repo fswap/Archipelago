@@ -995,6 +995,7 @@ option_groups = [
         DLCInitialRuneLevel,
     ]),
     OptionGroup("Traps", [
+        TrapsInShop,
         TotalTrapCount,
         NGPlusTrapChance,
         StatusTrapChance,
