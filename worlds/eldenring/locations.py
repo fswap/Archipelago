@@ -2940,7 +2940,7 @@ location_tables: Dict[str, List[ERLocationData]] = {
     ],
     "Elphael, Brace of the Haligtree":[ # haligtree_elphael               done by Kholkikos updated by seb
         ERLocationData("EBH/HR: Malenia's Great Rune - mainboss drop", "Malenia's Great Rune", key="150000,0:0000000176::", boss=True, achievement=True, targets=('lot:10201')),
-        ERLocationData("EBH/EIW: Unalloyed Gold Needle (Milicent) - help Millicent talk then reload area", "Unalloyed Gold Needle (Milicent)", key="150000,0:0000400321::", missable=True, exclusive=True, targets=('lot:103210', 'lot:113210')),
+        ERLocationData("EBH/EIW: Unalloyed Gold Needle (Millicent) - help Millicent talk then reload area", "Unalloyed Gold Needle (Millicent)", key="150000,0:0000400321::", missable=True, exclusive=True, targets=('lot:103210', 'lot:113210')),
         ERLocationData("EBH/EIW: Millicent's Prosthesis - invade Millicent or kill in altus", "Millicent's Prosthesis", key="150000,0:0000400323::", missable=True, exclusive=True, death=True, targets=('lot:103220', 'lot:113200')),
         ERLocationData("EBH/HR: Miquella's Needle - use needle on flower in boss arena after Millicent quest", "Miquella's Needle", key="150000,0:0000400324::", missable=True, targets=('lot:103240')),
         ERLocationData("EBH/HR: Somber Ancient Dragon Smithing Stone - use needle on flower in boss arena after Millicent quest", "Somber Ancient Dragon Smithing Stone", key="150000,0:0000400325::", missable=True, targets=('lot:103241')),

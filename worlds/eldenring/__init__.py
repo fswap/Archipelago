@@ -688,7 +688,7 @@ class EldenRing(World):
             create_connection("Lamenter's Gaol (Upper)", "Lamenter's Gaol (Lower)")
             
             create_connection("Gravesite Plain", "Ellac River")
-            create_connection("Ellac River", "Cerulean Coast")
+            create_connection("Gravesite Plain", "Cerulean Coast")
             create_connection("Ellac River", "Rivermouth Cave")
             create_connection("Cerulean Coast", "Stone Coffin Fissure")
             create_connection("Cerulean Coast", "Finger Ruins of Rhia")
@@ -1767,6 +1767,11 @@ class EldenRing(World):
             self.multiworld.register_indirect_condition(self.get_region("Ancient Ruins of Rauh"), self.get_entrance("Go To Rauh Ruins Limited"))
             self.multiworld.register_indirect_condition(self.get_region("Shadow Keep, Church District"), self.get_entrance("Go To Shadow Keep Storehouse"))
             
+            self.multiworld.register_indirect_condition(self.get_region("Ellac River"), self.get_entrance("Go To Cerulean Coast"))
+            self.multiworld.register_indirect_condition(self.get_region("Charo's Hidden Grave"), self.get_entrance("Go To Cerulean Coast"))
+            self._add_entrance_rule("Cerulean Coast", lambda state: # either path to cerulean
+                self._can_go_to(state, "Ellac River") or self._can_go_to(state, "Charo's Hidden Grave"))
+            
             if self.options.spiritspring_stones:
                 self._add_entrance_rule("Scadu Altus", lambda state: state.has("Fort of Reprimand Spiritspring Stone", self.player)
                     or self._can_get(state, "CE/CLC: Remembrance of the Twin Moon Knight - mainboss drop"))
@@ -2487,7 +2492,7 @@ class EldenRing(World):
             self._add_location_rule([
                 "CL/(GS): Pest Threads - Gowry Shop after giving Valkyrie's Prosthesis to Millicent",
                 "EBH/EIW: Rotten Winged Sword Insignia - help Millicent",
-                "EBH/EIW: Unalloyed Gold Needle (Milicent) - help Millicent talk then reload area",
+                "EBH/EIW: Unalloyed Gold Needle (Millicent) - help Millicent talk then reload area",
                 "EBH/EIW: Millicent's Prosthesis - invade Millicent or kill in altus",
             ], lambda state: state.has("Valkyrie's Prosthesis", self.player) and self._can_go_to(state, "Altus Plateau")
                 and state.has("Unalloyed Gold Needle (Broken)", self.player) and state.has("Unalloyed Gold Needle (Fixed)", self.player))
@@ -2504,7 +2509,7 @@ class EldenRing(World):
                 "EBH/HR: Miquella's Needle - use needle on flower in boss arena after Millicent quest",
                 "EBH/HR: Somber Ancient Dragon Smithing Stone - use needle on flower in boss arena after Millicent quest",
             ], lambda state: state.has("Valkyrie's Prosthesis", self.player) and self._can_go_to(state, "Altus Plateau")
-                and state.has("Unalloyed Gold Needle (Broken)", self.player) and state.has("Unalloyed Gold Needle (Fixed)", self.player) and state.has("Unalloyed Gold Needle (Milicent)", self.player))
+                and state.has("Unalloyed Gold Needle (Broken)", self.player) and state.has("Unalloyed Gold Needle (Fixed)", self.player) and state.has("Unalloyed Gold Needle (Millicent)", self.player))
             
             # MARK: Ranni
             
@@ -3801,7 +3806,7 @@ class EldenRing(World):
             "allStartingItems": self.all_starting_items, # list of _er_item_full_id
             "duplicatedLocations": duplicated_locations,
             "dungeonSweepLocations": [json.dumps(asdict(f)) for f in dungeon_sweep_flag_to_locations],
-            "versions": ">=0.1.4 <0.3",
+            "versions": ">=0.2 <0.3",
         }
 
         return slot_data

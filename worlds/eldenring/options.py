@@ -495,7 +495,12 @@ class WeaponBanList(OptionSet):
 
 class SnowFast(Toggle):
     """Adds Mountaintops of the Giants shortcuts for faster traversal."""
-    display_name = "Add Shortcuts in Mountaintops for Faster Traversal"
+    display_name = "Add Shortcuts in Mountaintops"
+
+# class AinselFast(Toggle):
+#     """Enables Torrent for fast traversal of Ainsel River, doesn't include Lake of Rot."""
+#     display_name = "Enable Torrent in Ainsel River"
+# add everywhere else its only here for now
 
 class AutoEquipOption(Toggle):
     """Automatically equips any received armor or left/right weapons."""

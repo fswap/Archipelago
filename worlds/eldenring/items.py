@@ -2018,7 +2018,7 @@ _vanilla_items = [
     ERItemData("Unalloyed Gold Needle (Broken)", 8975, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Unalloyed Gold Needle (Fixed)", 8976, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Valkyrie's Prosthesis", 8977, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("Unalloyed Gold Needle (Milicent)", 8196, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
+    ERItemData("Unalloyed Gold Needle (Millicent)", 8196, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Miquella's Needle", 2190, ERItemCategory.GOODS),
     ERItemData("Sellia's Secret", 8978, ERItemCategory.GOODS, skip=True),
     
