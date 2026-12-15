@@ -80,6 +80,7 @@ template = {
     "death_link":                           DeathLink,
     "death_link_amnesty":                   DeathLinkAmnesty,
     
+    "traps_in_shop":                        TrapsInShop,
     "total_trap_count":                     TotalTrapCount,
     "ngplus_trap_chance":                   NGPlusTrapChance,
     "status_trap_chance":                   StatusTrapChance,
@@ -94,6 +95,7 @@ template = {
     "no_equip_load":                        NoEquipLoadOption,
     "reduce_non_somber_upgrade_cost":       ReduceNonSomberUpgradeCost,
     "random_drops":                         AddRandomWeaponDrops,
+    "weapon_ban_list":                      WeaponBanList,
     "snowfast":                             SnowFast,
     "auto_equip":                           AutoEquipOption,
     "auto_upgrade":                         AutoUpgradeOption,
@@ -126,7 +128,6 @@ template = {
     "excluded_location_behavior":           ExcludedLocationBehaviorOption,
     "missable_location_behavior":           MissableLocationBehaviorOption,
 }
-
 
 all_random_options = {
     "progression_balancing":                "random-range-25-75",
@@ -167,6 +168,14 @@ all_random_options = {
     "random_enemy_preset":                  RandomEnemyPresetOption.default,
     "material_rando":                       "random",
     "death_link":                           DeathLink.option_false,
+    
+    "traps_in_shop":                        "random",
+    "total_trap_count":                     "random-low",
+    "ngplus_trap_chance":                   "random",
+    "status_trap_chance":                   "random",
+    "blindness_trap_chance":                "random",
+    "blizzard_trap_chance":                 "random",
+    "heavy_trap_chance":                    "random",
 
     "random_start":                         RandomizeStartingLoadout.option_true,
     "randomize_starting_keepsakes":         RandomizeStartingKeepsakes.option_true,
@@ -174,6 +183,7 @@ all_random_options = {
     "remove_weapon_and_spell_requirements": "random",
     "no_equip_load":                        "random",
     "reduce_non_somber_upgrade_cost":       "random",
+    "weapon_ban_list":                      {"Random"},
     "snowfast":                             "random",
     "auto_equip":                           "random",
     "auto_upgrade":                         "random",
@@ -190,6 +200,7 @@ all_random_options = {
     "important_at_priority_only":           ERImportantAtPriorityOnly.default,
     "useful_at_priority":                   "random",
     "flask_at_priority":                    "random",
+    "whetblades_at_priority":               "random",
     "scadu_at_priority":                    "random",
     "talisman_pouches_at_priority":         "random",
     "crystal_tears_at_priority":            "random",
@@ -197,8 +208,6 @@ all_random_options = {
     "remembrances_at_priority":             "random",
     "local_item_only":                      LocalItemOnly.default,
     "exclude_locations":                    ERExcludeLocations.default,
-    "excluded_location_behavior":           "random",
-    "missable_location_behavior":           "random",
 }
 
 great_rune_hunt = {

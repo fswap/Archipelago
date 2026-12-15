@@ -1706,11 +1706,13 @@ class EldenRing(World):
                         if self.options.dlc_timing == 1:
                             self._add_entrance_rule("Mohgwyn Palace", lambda state: state.has("Pureblood Knight's Medal", self.player) and self._can_go_to(state, "Altus Plateau"))
                         else:
-                            self._add_entrance_rule("Mohgwyn Palace", lambda state: state.has("Pureblood Knight's Medal", self.player))
+                            self._add_entrance_rule("Mohgwyn Palace", "Pureblood Knight's Medal")
                         self._add_entrance_rule("Gravesite Plain", lambda state: self._can_go_to(state, "Wailing Dunes"))
-                        if self.options.dlc_timing == 0 and self.options.missable_location_behavior <= 1 and self.soft_logic_enabled: # Early medal
-                            self._add_entrance_rule("Altus Plateau", lambda state: state.has("Pureblood Knight's Medal", self.player))
-                            self._add_entrance_rule("Caelid", lambda state: state.has("Pureblood Knight's Medal", self.player))
+                        if self.options.dlc_timing.value == 0 and self.soft_logic_enabled: # Early medal
+                            if self.options.missable_location_behavior <= 1:
+                                self._add_entrance_rule("Altus Plateau", "Pureblood Knight's Medal")
+                            if self.options.world_logic.value == 0:
+                                self._add_entrance_rule("Altus Plateau", lambda state: state.has("Mohgwyn Lock", self.player) and state.has("Gravesite Lock", self.player))
                 else:
                     self._add_entrance_rule("Mohgwyn Palace",
                         lambda state: state.has("Pureblood Knight's Medal", self.player) or self._can_go_to(state, "Consecrated Snowfield"))

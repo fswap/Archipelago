@@ -71,6 +71,9 @@ class ERLocationData:
     dlc: bool = False
     """Whether this location is only accessible if the DLC is enabled."""
     
+    no_dlc_only: bool = False
+    """Whether this location should be excluded in dlc only."""
+    
     tp_dlc: bool = False
     """Whether this location is only accessible if the TP DLC is enabled."""
 
@@ -333,6 +336,7 @@ class ERLocationData:
         if (
             self.key == "160000,0:0016007310::" and options.deathless # item behind raya tp
             or self.death
+            or options.dlc_start and options.enable_dlc and not options.add_dlc_items and self.no_dlc_only # normal roundtable has some impossible items
             ): return True 
         return self.missable if isinstance(self.missable, bool) else self.missable(self, options)
 
@@ -1185,21 +1189,21 @@ location_tables: Dict[str, List[ERLocationData]] = {
         ERLocationData("RH: Black Flame's Protection - talk to Gideon after reaching MH", "Black Flame's Protection", key="111000,0:0000400282:101800,11109770:", missable=True, targets=('lot:102820', 'shop:101804')),
         ERLocationData("RH: Lord's Divine Fortification - talk to Gideon after beating EBH mainboss", "Lord's Divine Fortification", key="111000,0:0000400283:101800,11109771:", missable=True, targets=('lot:102830', 'shop:101805')),
         ERLocationData("RH: Law of Causality - talk to Gideon after beating MP mainboss", "Law of Causality", key="111000,0:0000400285:101800,11109773:", missable=True, targets=('lot:102850', 'shop:101807')),
-        ERLocationData("RH: Rogier's Letter - after giving Black Knifeprint, talk to Ranni, talk to Rogier again", "Rogier's Letter", key="111000,0:0000400356::", targets=('lot:103582')),
-        ERLocationData("RH: Spellblade's Pointed Hat - found on Rogier's body", "Spellblade's Pointed Hat", key="111000,0:0000400359::", targets=('lot:103591')),
-        ERLocationData("RH: Spellblade's Traveling Attire - found on Rogier's body", "Spellblade's Traveling Attire", key="111000,0:0000400359::", targets=('lot:103592')),
-        ERLocationData("RH: Spellblade's Gloves - found on Rogier's body", "Spellblade's Gloves", key="111000,0:0000400359::", targets=('lot:103593')),
-        ERLocationData("RH: Spellblade's Trousers - found on Rogier's body", "Spellblade's Trousers", key="111000,0:0000400359::", targets=('lot:103594')),
+        ERLocationData("RH: Rogier's Letter - after giving Black Knifeprint, talk to Ranni, talk to Rogier again", "Rogier's Letter", key="111000,0:0000400356::", missable=True, targets=('lot:103582')),
+        ERLocationData("RH: Spellblade's Pointed Hat - found on Rogier's body", "Spellblade's Pointed Hat", key="111000,0:0000400359::", missable=True, targets=('lot:103591')),
+        ERLocationData("RH: Spellblade's Traveling Attire - found on Rogier's body", "Spellblade's Traveling Attire", key="111000,0:0000400359::", missable=True, targets=('lot:103592')),
+        ERLocationData("RH: Spellblade's Gloves - found on Rogier's body", "Spellblade's Gloves", key="111000,0:0000400359::", missable=True, targets=('lot:103593')),
+        ERLocationData("RH: Spellblade's Trousers - found on Rogier's body", "Spellblade's Trousers", key="111000,0:0000400359::", missable=True, targets=('lot:103594')),
         ERLocationData("RH: Sewer-Gaol Key - talk to Dung Eater while having a Seedbed Curse", "Sewer-Gaol Key", key="111000,0:0000400380::", missable=True, targets=('lot:103800')),
-        ERLocationData("RH: Royal Remains Helm - Ensha's spot, after getting half of secret medallion", "Royal Remains Helm", key="111000,0:0000400490::", targets=('lot:104900')),
-        ERLocationData("RH: Royal Remains Armor - Ensha's spot, after getting half of secret medallion", "Royal Remains Armor", key="111000,0:0000400490::", targets=('lot:104901')),
-        ERLocationData("RH: Royal Remains Gauntlets - Ensha's spot, after getting half of secret medallion", "Royal Remains Gauntlets", key="111000,0:0000400490::", targets=('lot:104902')),
-        ERLocationData("RH: Royal Remains Greaves - Ensha's spot, after getting half of secret medallion", "Royal Remains Greaves", key="111000,0:0000400490::", targets=('lot:104903')),
+        ERLocationData("RH: Royal Remains Helm - Ensha's spot, after getting half of secret medallion", "Royal Remains Helm", key="111000,0:0000400490::", no_dlc_only=True, targets=('lot:104900')),
+        ERLocationData("RH: Royal Remains Armor - Ensha's spot, after getting half of secret medallion", "Royal Remains Armor", key="111000,0:0000400490::", no_dlc_only=True, targets=('lot:104901')),
+        ERLocationData("RH: Royal Remains Gauntlets - Ensha's spot, after getting half of secret medallion", "Royal Remains Gauntlets", key="111000,0:0000400490::", no_dlc_only=True, targets=('lot:104902')),
+        ERLocationData("RH: Royal Remains Greaves - Ensha's spot, after getting half of secret medallion", "Royal Remains Greaves", key="111000,0:0000400490::", no_dlc_only=True, targets=('lot:104903')),
         ERLocationData("RH: Cipher Pata - on bed in lower area", "Cipher Pata", key="111000,0:0011107000::", targets=('lot:11100000')),
-        ERLocationData("RH: Assassin's Prayerbook - behind second imp statue in chest", "Assassin's Prayerbook", key="111000,0:0011107700::", nokey=True, chest=True, targets=('lot:11100700')),
-        ERLocationData("RH: Crepus's Black-Key Crossbow - behind imp statue in chest", "Crepus's Black-Key Crossbow", key="111000,0:0011107710::", chest=True, targets=('lot:11100710')),
-        ERLocationData("RH: Black-Key Bolt x20 - behind imp statue in chest", "Black-Key Bolt x20", key="111000,0:0011107710::", chest=True, targets=('lot:11100711')),
-        ERLocationData("RH: Clinging Bone - dropped by Ensha, after getting half of secret medallion", "Clinging Bone", key="111000,0:0011107900::", targets=('lot:11100900')),
+        ERLocationData("RH: Assassin's Prayerbook - behind second imp statue in chest", "Assassin's Prayerbook", key="111000,0:0011107700::", no_dlc_only=True, nokey=True, chest=True, targets=('lot:11100700')),
+        ERLocationData("RH: Crepus's Black-Key Crossbow - behind imp statue in chest", "Crepus's Black-Key Crossbow", key="111000,0:0011107710::", no_dlc_only=True, chest=True, targets=('lot:11100710')),
+        ERLocationData("RH: Black-Key Bolt x20 - behind imp statue in chest", "Black-Key Bolt x20", key="111000,0:0011107710::", no_dlc_only=True, chest=True, targets=('lot:11100711')),
+        ERLocationData("RH: Clinging Bone - dropped by Ensha, after getting half of secret medallion", "Clinging Bone", key="111000,0:0011107900::", no_dlc_only=True, targets=('lot:11100900')),
         ERLocationData("RH: Weathered Dagger - talk to Fia after reaching altus", "Weathered Dagger", key="120300,0:0000400331::", missable=True, targets=('lot:103310')),
         ERLocationData("RH: Sacrificial Twig - talk to Fia after giving Black Knifeprint to Rogier", "Sacrificial Twig", key="120300,0:0000400332::", missable=True, targets=('lot:103320')),
         ERLocationData("RH: Litany of Proper Death - D shop, after talking to Gurraq", "Litany of Proper Death", key="604439,0:0000000000:100125:", incantations=True, missable=True, shop=True, targets=('shop:100126')),

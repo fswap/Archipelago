@@ -197,11 +197,10 @@ class DLCScadutreeFragments(Choice):
     default = 1
 
 class DLCTimingOption(Choice):
-    """Guarantee that you don't need to enter the DLC until later in the run. 
-    This just changes how early you can get Mohgwyn Palace access so you'll still need to find the region_lock items if it's on.
+    """Guarantee that you don't need to enter the DLC until later in the run.
 
     - **Early:** 'Pureblood Knight Medal' will spawn in an early sphere, unless MissableLocationBehaviorOption
-      is set to do_not_randomize, it'll be at its normal spot.
+      is set to do_not_randomize, it'll be at its normal spot, if region lock is on the items will also be early.
     - **Mid:** You won't need to go to Mohgwyn Palace until after getting to Altus.
     - **Late:** You won't need to go to Mohgwyn Palace until after getting to Snowfield.
     """
