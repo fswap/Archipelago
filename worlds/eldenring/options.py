@@ -46,8 +46,8 @@ class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_
     shards are required to use them.
     
     **KeyItem**Shards:
-    - Req: (1-10) *required shards*
-    - Max: (1-10) *maximum shards*
+    - Req: (1-20) *required shards*
+    - Max: (1-20) *maximum shards*
     
     Requiring about half of the maximum shards allows for more
     flexibility to not get blocked at major required gates.
@@ -56,10 +56,22 @@ class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_
     default = {
         "Random": False,
         "RustyKeyShards": {"Req": 1, "Max": 1},
+        # "AcademyKeyShards": {"Req": 1, "Max": 1}, # ran into an issue with 2 items being called Academy Glintstone Key
+        "DectusLeftShards": {"Req": 1, "Max": 1},
+        "DectusRightShards": {"Req": 1, "Max": 1},
+        "DrawingRoomKeyShards": {"Req": 1, "Max": 1},
+        "SecretLeftShards": {"Req": 1, "Max": 1},
+        "SecretRightShards": {"Req": 1, "Max": 1},
         "RoldMedallionShards": {"Req": 1, "Max": 1},
+        "OMotherShards": {"Req": 1, "Max": 1},
         "MessmerKindlingShards": {"Req": 3, "Max": 5}
         }
-    valid_keys = ["RustyKeyShards", "RoldMedallionShards", "MessmerKindlingShards", "Random"]
+    valid_keys = [
+        "RustyKeyShards", "DrawingRoomKeyShards",
+        "DectusLeftShards", "DectusRightShards", "SecretLeftShards", "SecretRightShards", "RoldMedallionShards",
+        "OMotherShards", "MessmerKindlingShards",
+        "Random"
+        ] # "AcademyKeyShards"
     @classmethod
     def get_option_name(cls, value: Dict[str, Any]) -> str:
         return json.dumps(value)
@@ -68,8 +80,15 @@ class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_
 shard_list = { # item name: option name
     # base game
     "Rusty Key Shard": 'RustyKeyShards',
+    # "Academy Glintstone Key Shard": 'AcademyKeyShards',
+    "Dectus Medallion (Left) Shard": 'DectusLeftShards',
+    "Dectus Medallion (Right) Shard": 'DectusRightShards',
+    "Drawing-Room Key Shard": 'DrawingRoomKeyShards',
+    "Haligtree Secret Medallion (Left) Shard": 'SecretLeftShards',
+    "Haligtree Secret Medallion (Right) Shard": 'SecretRightShards',
     "Rold Medallion Shard": 'RoldMedallionShards',
     # dlc
+    "O Mother Shard": 'OMotherShards',
     "Messmer's Kindling Shard": 'MessmerKindlingShards'
 }
     

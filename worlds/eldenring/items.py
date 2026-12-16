@@ -2364,6 +2364,12 @@ _vanilla_items = [
     
     # MARK: Key Shards
     ERItemData("Rusty Key Shard", 8010, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    # ERItemData("Academy Glintstone Key Shard", 8109, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    ERItemData("Dectus Medallion (Left) Shard", 8105, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    ERItemData("Dectus Medallion (Right) Shard", 8106, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    ERItemData("Drawing-Room Key Shard", 8134, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    ERItemData("Haligtree Secret Medallion (Left) Shard", 8175, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    ERItemData("Haligtree Secret Medallion (Right) Shard", 8176, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     ERItemData("Rold Medallion Shard", 8107, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     
     # MARK: Imbued Keys
@@ -3040,6 +3046,7 @@ _dlc_items = [
     ERItemData("Ancient Ruins Lock", 7830361, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     
     # MARK: DLC Key Shards
+    ERItemData("O Mother Shard", 2009004, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     ERItemData("Messmer's Kindling Shard", 2008021, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     
     # MARK: DLC Imbued Keys

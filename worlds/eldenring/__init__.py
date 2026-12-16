@@ -378,14 +378,14 @@ class EldenRing(World):
                     warning(f"ER host.yaml warning: {group} is not a vaild group.")
                 else: self.options.local_item_only.value.update(item_name_groups[group])
         
-        
+        max_shard_count = 20
         if not re_gen_passthrough and "Random" in self.options.key_item_shards.value and self.options.key_item_shards.value["Random"]:
             self.options.key_item_shards.value.clear()
             self.options.great_runes_required_mountain.value = -1
             for shard in self.options.key_item_shards.valid_keys:
-                if shard != "Random":
-                    req = self.random.randint(1, 10)
-                    self.options.key_item_shards.value.update({shard: {"Req": req, "Max": self.random.randint(req, 10)}})
+                if shard.__contains__("Shards"):
+                    req = self.random.randint(1, max_shard_count)
+                    self.options.key_item_shards.value.update({shard: {"Req": req, "Max": self.random.randint(req, max_shard_count)}})
         else:
             # verify shard counts
             for (shard, shard_dict) in self.options.key_item_shards.value.items():
@@ -400,13 +400,8 @@ class EldenRing(World):
                         self.options.great_runes_required_mountain.value = -1
 
                     for val in shard_dict:
-                        max_shard_count = 10
-                        if shard_dict[val] < 1:
-                            shard_dict[val] = 1
-                            # warning(f"{shard} {val} less then 1")
-                        if shard_dict[val] > max_shard_count:
-                            shard_dict[val] = max_shard_count
-                            # warning(f"{shard} {val} greater then {max_shard_count}")
+                        if shard_dict[val] < 1: shard_dict[val] = 1
+                        if shard_dict[val] > max_shard_count: shard_dict[val] = max_shard_count
                     if shard_dict['Req'] > shard_dict['Max']:
                         warning(f"EldenRing Player {self.player_name} requires {shard_dict['Req']} out of {shard_dict['Max']} {shard}, "
                                 f"so both values will be set to {shard_dict['Max']}")
@@ -1540,12 +1535,12 @@ class EldenRing(World):
             self.multiworld.register_indirect_condition(self.get_region("Raya Lucaria Academy Main"), self.get_entrance("Go To Volcano Manor"))
             if not self.options.deathless:
                 self._add_entrance_rule("Volcano Manor", lambda state: 
-                    state.has("Drawing-Room Key", self.player) and self._can_go_to(state, "Mt. Gelmir") 
+                    self._has_key_or_shards(state, "Drawing-Room Key") and self._can_go_to(state, "Mt. Gelmir") 
                     or self._can_go_to(state, "Raya Lucaria Academy Main"))
                 # item requires raya
                 self._add_location_rule("(VM)/RLA: Smoldering Butterfly x5 - to E after warp", lambda state: self._can_go_to(state, "Raya Lucaria Academy Main"))
             else:
-                self._add_entrance_rule("Volcano Manor", lambda state: state.has("Drawing-Room Key", self.player) and self._can_go_to(state, "Mt. Gelmir"))
+                self._add_entrance_rule("Volcano Manor", lambda state: self._has_key_or_shards(state, "Drawing-Room Key") and self._can_go_to(state, "Mt. Gelmir"))
             
             self.multiworld.register_indirect_condition(self.get_region("Subterranean Shunning-Grounds"), self.get_entrance("Go To Deeproot Depths"))
             self.multiworld.register_indirect_condition(self.get_region("Nokron, Eternal City"), self.get_entrance("Go To Deeproot Depths"))
@@ -1580,7 +1575,7 @@ class EldenRing(World):
                 self._add_entrance_rule("War-Dead Catacombs", lambda state: self._can_get(state, "CL/(WD): Radahn's Great Rune - mainboss drop") or state.has(soft_logic_item, self.player))
                 if self.options.world_logic.value != "region_lock":
                     self._add_entrance_rule("Altus Plateau", lambda state: self._can_get(state, "RSP/RSPO: Dragon Heart - boss drop") or 
-                        state.has("Dectus Medallion (Left)", self.player) and state.has("Dectus Medallion (Right)", self.player) or state.has(soft_logic_item, self.player))
+                        self._has_key_or_shards(state, "Dectus Medallion (Left)") and self._has_key_or_shards(state, "Dectus Medallion (Right)") or state.has(soft_logic_item, self.player))
                 self._add_entrance_rule("Volcano Manor Upper", lambda state: self._can_get(state, "VM/GH: Godskin Stitcher - boss drop") or state.has(soft_logic_item, self.player))
                 # self._add_entrance_rule("Leyndell, Royal Capital", lambda state: 
                 #     self._can_get(state, "DD/AR: Fia's Mist - boss drop") or self._can_get(state, "CO: Dragon Greatclaw - capital great rune gate boss drop") or state.has(soft_logic_item, self.player))
@@ -1639,12 +1634,12 @@ class EldenRing(World):
                     "VM/VM: Nomadic Warrior's Cookbook [21] - behind the illusory wall in the right room, all the way around down the dead-end",
                     "VM/VM: Depraved Perfumer Carmaan - behind the illusory wall in the right room, all the way around down the dead-end behind the illusory wall",
                     "VM/VM: Bloodhound Claws - enemy drop behind the illusory wall in the right room, down the stairs"
-                ], "Drawing-Room Key")
+                ], lambda state: self._has_key_or_shards(state, "Drawing-Room Key"))
             
             # Region Rules
             
             self._add_entrance_rule("Stormveil Castle", lambda state: self._has_key_or_shards(state, "Rusty Key"))
-            self._add_entrance_rule("Raya Lucaria Academy", "Academy Glintstone Key")
+            self._add_entrance_rule("Raya Lucaria Academy", "Academy Glintstone Key") #lambda state: self._has_key_or_shards(state, "Academy Glintstone Key"))
             self._add_entrance_rule("Carian Study Hall (Inverted)", "Carian Inverted Statue")
             
             self._add_entrance_rule("Nokron, Eternal City Start", lambda state: self._can_get(state, "CL/(WD): Remembrance of the Starscourge - mainboss drop"))
@@ -1670,7 +1665,7 @@ class EldenRing(World):
                 self._add_entrance_rule("Consecrated Snowfield", lambda state: self._has_key_or_shards(state, "Rold Medallion", "rold") or state.has(soft_logic_item, self.player))
             
             self._add_entrance_rule("Hidden Path to the Haligtree", lambda state: 
-                state.has("Haligtree Secret Medallion (Left)", self.player) and state.has("Haligtree Secret Medallion (Right)", self.player))
+                self._has_key_or_shards(state, "Haligtree Secret Medallion (Left)") and self._has_key_or_shards(state, "Haligtree Secret Medallion (Right)"))
             
             if self.options.great_runes_required_erdtree.value > 0:
                 self._add_entrance_rule("Erdtree", lambda state: self._has_enough_great_runes(state, self.options.great_runes_required_erdtree.value))
@@ -1823,7 +1818,7 @@ class EldenRing(World):
             self._add_entrance_rule("Belurat Swamp", lambda state: # the long drop down path lets you go here
                 state.has("Well Depths Key", self.player) or self._can_go_to(state, "Enir-Ilim"))
             
-            self._add_entrance_rule("Hinterland", "O Mother")
+            self._add_entrance_rule("Hinterland", lambda state: self._has_key_or_shards(state, "O Mother"))
             
             self._add_entrance_rule("Cathedral of Manus Metyr", lambda state: state.has("Hole-Laden Necklace", self.player) and 
                 self._can_go_to(state, "Finger Ruins of Rhia") and self._can_go_to(state, "Finger Ruins of Dheo"))
@@ -1878,7 +1873,8 @@ class EldenRing(World):
     def _has_key_or_shards(self, state: CollectionState, item: str, other_logic="") -> bool:
         """other_logic is for replacing og key item with some other logic, ex: rold requiring only great runes and not medallion"""
         option, min_shard = self._shard_exists(f"{item} Shard")
-        if option and option['Max'] > 1: 
+        if "single" in other_logic: min_shard = 1 # only 1 shard needed not required
+        if option and option['Max'] > 1:
             return state.has(f"{item} Shard", self.player, min_shard)
             
         match other_logic:
@@ -1906,8 +1902,8 @@ class EldenRing(World):
                 self._add_entrance_rule("Sellia Crystal Tunnel", "Caelid Lock")
                 
                 self._add_entrance_rule("Altus Plateau", lambda state: 
-                    state.has("Dectus Medallion (Left)", self.player)
-                    and state.has("Dectus Medallion (Right)", self.player))
+                    self._has_key_or_shards(state, "Dectus Medallion (Left)")
+                    and self._has_key_or_shards(state, "Dectus Medallion (Right)"))
                 self._add_entrance_rule("Mt. Gelmir", "Mt. Gelmir Lock")
                 self._add_entrance_rule("Volcano Manor Entrance", "Volcano Lock")
                 self._add_entrance_rule("Volcano Manor", "Volcano Lock")
@@ -2261,7 +2257,7 @@ class EldenRing(World):
                 "RH: Royal Remains Armor - Ensha's spot, after getting half of secret medallion",
                 "RH: Royal Remains Gauntlets - Ensha's spot, after getting half of secret medallion",
                 "RH: Royal Remains Greaves - Ensha's spot, after getting half of secret medallion"
-            ], lambda state: state.has("Haligtree Secret Medallion (Left)", self.player) or state.has("Haligtree Secret Medallion (Right)", self.player))
+            ], lambda state: self._has_key_or_shards(state, "Haligtree Secret Medallion (Left)", "single") or self._has_key_or_shards(state, "Haligtree Secret Medallion (Right)", "single"))
             
             # MARK: Sellen
             
@@ -2335,7 +2331,7 @@ class EldenRing(World):
             # MARK: Latenna
 
             self._add_location_rule([ "LL/(SWS): Latenna the Albinauric - talk to Latenna after talking to Albus",
-            ], lambda state: state.has("Haligtree Secret Medallion (Left)", self.player) or state.has("Haligtree Secret Medallion (Right)", self.player))
+            ], lambda state: self._has_key_or_shards(state, "Haligtree Secret Medallion (Left)", "single") or self._has_key_or_shards(state, "Haligtree Secret Medallion (Right)", "single"))
             # might need the right medallion, having both kills her if not talked to
             
             self._add_location_rule([ "CS/(AD): Somber Ancient Dragon Smithing Stone - summon Latenna at her sister and talk to her",
