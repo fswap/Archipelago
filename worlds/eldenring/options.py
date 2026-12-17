@@ -2,8 +2,8 @@ from dataclasses import dataclass
 import json
 from typing import Any, Dict
 
-from Options import Choice, DeathLink, DefaultOnToggle, PriorityLocations, ExcludeLocations, OptionList, OptionDict, \
-    OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle, OptionError, Visibility, LocalItems
+from Options import OptionError, Choice, DeathLink, DefaultOnToggle, PriorityLocations, ExcludeLocations, OptionList, OptionDict, \
+    OptionGroup, OptionSet, PerGameCommonOptions, Range, Toggle, OptionCounter, Visibility, LocalItems
     
 from .bosses import all_bosses
 from .region_names import region_order, region_order_dlc
@@ -40,7 +40,7 @@ class FinalBossOrder(Choice):
     option_dlc_first = 2
     default = 0
 
-class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_early
+class KeyItemShards(OptionDict):
     """
     Which key items should be broken up into shards and how many
     shards are required to use them.
@@ -75,6 +75,18 @@ class KeyItemShards(OptionDict): # max value is set in shard verify func in gen_
     @classmethod
     def get_option_name(cls, value: Dict[str, Any]) -> str:
         return json.dumps(value)
+    
+    min = 1
+    max = 20
+    def verify_keys(self):
+        for key, value in self.value.items():
+            if key.__contains__("Shards"):
+                for vkey, key_value in value.items():
+                    if vkey not in ("Req", "Max"): raise OptionError(f"Key {key}: {vkey} is invalid, it needs to be 'Req' or 'Max'")
+                    if key_value > self.max: key_value = self.max
+                    if key_value < self.min: key_value = self.min
+            elif key == "Random":
+                if not isinstance(value, bool): raise OptionError(f"Key {key}: {value} is invalid, it needs to be true or false")
 
 # skipping og item and injecting are done automatically
 shard_list = { # item name: option name
@@ -732,7 +744,7 @@ class RemembrancesAtPriority(Toggle):
 
 # MARK: Excludes and Behavior
 
-class EarlyItems(OptionDict):
+class EarlyItems(OptionCounter):
     """Which items do you want to be in sphere 1 and how many.
     If you make to many progression items early and you don't have enough priority locations the gen can fail, try to keep the count low.
 
@@ -756,6 +768,8 @@ class EarlyItems(OptionDict):
     supports_weighting = False
     default = {"Talisman Pouch": 1, "Sacred Tear": 2}
     valid_keys = all_item_names
+    min = 1
+    max = 25
 
 class LocalItemOnly(LocalItems):
     """Which categories should be local only, useful and progression excluded.

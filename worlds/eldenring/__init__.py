@@ -17,7 +17,7 @@ from .items import ERItem, ERItemData, ERItemCategory, filler_item_names_dlc, fi
 from .item_names import all_weapons
 from .locations import ERLocation, ERLocationData, location_tables, location_descriptions, location_dictionary, location_name_groups, dupable_locations
 from .region_names import region_order, region_order_dlc
-from .options import EROptions, option_groups, shard_list
+from .options import EROptions, KeyItemShards, option_groups, shard_list
 from .presets import er_options_presets
 from .tracker import location_icon_coords, map_page_index, tracker_zip_has_json, image_zip_md5s
 from Options import OptionError, Option
@@ -378,34 +378,22 @@ class EldenRing(World):
                     warning(f"ER host.yaml warning: {group} is not a vaild group.")
                 else: self.options.local_item_only.value.update(item_name_groups[group])
         
-        max_shard_count = 20
         if not re_gen_passthrough and "Random" in self.options.key_item_shards.value and self.options.key_item_shards.value["Random"]:
             self.options.key_item_shards.value.clear()
             self.options.great_runes_required_mountain.value = -1
             for shard in self.options.key_item_shards.valid_keys:
                 if shard.__contains__("Shards"):
-                    req = self.random.randint(1, max_shard_count)
-                    self.options.key_item_shards.value.update({shard: {"Req": req, "Max": self.random.randint(req, max_shard_count)}})
+                    req = self.random.randint(1, KeyItemShards.max)
+                    self.options.key_item_shards.value.update({shard: {"Req": req, "Max": self.random.randint(req, KeyItemShards.max)}})
         else:
-            # verify shard counts
+            # make sure RoldMedallionShards overwrites great_runes_required_mountain
             for (shard, shard_dict) in self.options.key_item_shards.value.items():
-                if shard != "Random":
-                    if len(shard_dict) != 2 or 'Req' not in shard_dict or 'Max' not in shard_dict:
-                        raise OptionError(f"Player {self.player_name} has {shard} that doesn't contain Req and Max entries.")
-
-                    if shard == "RoldMedallionShards" and shard_dict['Max'] > 1:
-                        if self.options.great_runes_required_mountain.value >= 0:
-                            warning(f"EldenRing Player {self.player_name} has {shard_dict['Max']} RoldMedallionShards in key_item_shards, "
-                                    f"so great_runes_required_mountain: {self.options.great_runes_required_mountain.value} will be ignored")
-                        self.options.great_runes_required_mountain.value = -1
-
-                    for val in shard_dict:
-                        if shard_dict[val] < 1: shard_dict[val] = 1
-                        if shard_dict[val] > max_shard_count: shard_dict[val] = max_shard_count
-                    if shard_dict['Req'] > shard_dict['Max']:
-                        warning(f"EldenRing Player {self.player_name} requires {shard_dict['Req']} out of {shard_dict['Max']} {shard}, "
-                                f"so both values will be set to {shard_dict['Max']}")
-                        shard_dict['Req'] = shard_dict['Max']
+                if shard == "RoldMedallionShards" and shard_dict['Max'] > 1:
+                    if self.options.great_runes_required_mountain.value >= 0:
+                        warning(f"EldenRing Player {self.player_name} has {shard_dict['Max']} RoldMedallionShards in key_item_shards, "
+                                f"so great_runes_required_mountain: {self.options.great_runes_required_mountain.value} will be ignored")
+                    self.options.great_runes_required_mountain.value = -1
+                    break
             
         if self.options.important_at_priority_only and len(self.all_priority_locations) < 50: # make sure player adds enough locations
             raise OptionError(f"Player {self.player_name} has important_at_priority_only enabled but has {len(self.all_priority_locations)} "
