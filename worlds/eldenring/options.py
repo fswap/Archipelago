@@ -64,13 +64,16 @@ class KeyItemShards(OptionDict):
         "SecretRightShards": {"Req": 1, "Max": 1},
         "RoldMedallionShards": {"Req": 1, "Max": 1},
         "OMotherShards": {"Req": 1, "Max": 1},
-        "MessmerKindlingShards": {"Req": 3, "Max": 5}
+        "MessmerKindlingShards": {"Req": 3, "Max": 5},
+        
+        # "LiurniaShards": {"Req": 3, "Max": 5}, # needs rando support
         }
     valid_keys = [
         "RustyKeyShards", "DrawingRoomKeyShards",
         "DectusLeftShards", "DectusRightShards", "SecretLeftShards", "SecretRightShards", "RoldMedallionShards",
         "OMotherShards", "MessmerKindlingShards",
-        "Random"
+        "Random",
+        # "LiurniaShards"
         ] # "AcademyKeyShards"
     @classmethod
     def get_option_name(cls, value: Dict[str, Any]) -> str:
@@ -103,7 +106,9 @@ shard_list = { # item name: option name
     "Rold Medallion Shard": 'RoldMedallionShards',
     # dlc
     "O Mother Shard": 'OMotherShards',
-    "Messmer's Kindling Shard": 'MessmerKindlingShards'
+    "Messmer's Kindling Shard": 'MessmerKindlingShards',
+    # region locks
+    # "Liurnia Lock Shard": 'LiurniaShards'
 }
     
 class ExcludeDungeonBosses(DefaultOnToggle):

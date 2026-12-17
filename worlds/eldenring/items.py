@@ -206,6 +206,17 @@ class ERItemData:
                 replacable = self.replacable,
             )
 
+    def create_shard(self) -> Generator["ERItemData", None, None]:
+        """Returns a copy with ' Shard' added to name."""
+        yield self
+        yield dataclasses.replace(
+            self,
+            ap_code = None,
+            name = f"{self.base_name} Shard",
+            base_name = f"{self.base_name} Shard",
+            lock = False
+        )
+
     def should_inject(self, options: EROptions) -> bool:
         """Whether this item should be injected given a set of options."""
         if options.random_drops and self.weapon_inject: return True
@@ -1827,10 +1838,10 @@ _vanilla_items = [
     ERItemData("Stonesword Key", 8000, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Stonesword Key x3", 8000, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized, count=3, base_name="Stonesword Key"),
     ERItemData("Stonesword Key x5", 8000, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized, count=5, base_name="Stonesword Key"),
-    ERItemData("Rusty Key", 8010, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Dectus Medallion (Left)", 8105, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Dectus Medallion (Right)", 8106, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Rold Medallion", 8107, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    *ERItemData("Rusty Key", 8010, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
+    *ERItemData("Dectus Medallion (Left)", 8105, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
+    *ERItemData("Dectus Medallion (Right)", 8106, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
+    *ERItemData("Rold Medallion", 8107, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
     ERItemData("Academy Glintstone Key", 8109, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     ERItemData("Carian Inverted Statue", 8111, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     ERItemData("Dark Moon Ring", 8121, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
@@ -1841,7 +1852,7 @@ _vanilla_items = [
     ERItemData("Irina's Letter", 8131, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Letter from Volcano Manor (Rileigh)", 8132, ERItemCategory.GOODS),
     ERItemData("Red Letter", 8133, ERItemCategory.GOODS),
-    ERItemData("Drawing-Room Key", 8134, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    *ERItemData("Drawing-Room Key", 8134, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
     ERItemData("Rya's Necklace", 8136, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Volcano Manor Invitation", 8137, ERItemCategory.GOODS),
     ERItemData("Amber Starlight", 8142, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
@@ -1872,8 +1883,8 @@ _vanilla_items = [
     ERItemData("Black Knifeprint", 8172, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
     ERItemData("Letter to Bernahl", 8173, ERItemCategory.GOODS),
     ERItemData("Academy Glintstone Key (Thops)", 8174, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("Haligtree Secret Medallion (Left)", 8175, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Haligtree Secret Medallion (Right)", 8176, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    *ERItemData("Haligtree Secret Medallion (Left)", 8175, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
+    *ERItemData("Haligtree Secret Medallion (Right)", 8176, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
     ERItemData("Mending Rune of Perfect Order", 8182, ERItemCategory.GOODS),
     ERItemData("Mending Rune of the Death-Prince", 8183, ERItemCategory.GOODS),
     ERItemData("Mending Rune of the Fell Curse", 8184, ERItemCategory.GOODS),
@@ -2362,16 +2373,6 @@ _vanilla_items = [
     ERItemData("Progressive Smithing-Stone Bell Bearing", 9999999, ERItemCategory.GOODS, classification=ItemClassification.progression),
     ERItemData("Progressive Somberstone Bell Bearing", 9999999, ERItemCategory.GOODS, classification=ItemClassification.progression),
     
-    # MARK: Key Shards
-    ERItemData("Rusty Key Shard", 8010, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    # ERItemData("Academy Glintstone Key Shard", 8109, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Dectus Medallion (Left) Shard", 8105, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Dectus Medallion (Right) Shard", 8106, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Drawing-Room Key Shard", 8134, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Haligtree Secret Medallion (Left) Shard", 8175, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Haligtree Secret Medallion (Right) Shard", 8176, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Rold Medallion Shard", 8107, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    
     # MARK: Imbued Keys
     ERItemData("Chapel Sword Key", 7830700, ERItemCategory.GOODS, classification=ItemClassification.progression),
     ERItemData("Eternal Sword Key", 7830701, ERItemCategory.GOODS, classification=ItemClassification.progression),
@@ -2401,25 +2402,18 @@ _vanilla_items = [
     
     # MARK: Region Lock Items
     ERItemData("Weeping Lock", 7830300, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    ERItemData("Liurnia Lock", 7830302, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
+    ERItemData("Liurnia Lock", 7830302, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True), # .create_shard()
     ERItemData("Siofra Lock", 7830303, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Ainsel Lock", 7830304, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Deeproot Lock", 7830305, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Caelid Lock", 7830306, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Mt. Gelmir Lock", 7830307, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Volcano Lock", 7830308, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Sewer Lock", 7830309, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Mohgwyn Lock", 7830310, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Farum Azula Lock", 7830311, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Ashen Lock", 7830312, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Haligtree Lock", 7830313, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
     ERItemData("Gravesite Lock", 7830350, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
 ]
 
@@ -2869,7 +2863,7 @@ _dlc_items = [
     ERItemData("Ruins Map (2nd)", 2008017, ERItemCategory.GOODS, skip=True),
     ERItemData("Ruins Map (3rd)", 2008018, ERItemCategory.GOODS, skip=True),
     ERItemData("Black Syrup", 2008019, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized),
-    ERItemData("Messmer's Kindling", 2008021, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
+    *ERItemData("Messmer's Kindling", 2008021, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(),
     ERItemData("Furnace Keeper's Note", 2008025, ERItemCategory.GOODS, skip=True),
     ERItemData("Castle Cross Message", 2008027, ERItemCategory.GOODS, skip=True),
     ERItemData("Ancient Ruins Cross Message", 2008028, ERItemCategory.GOODS, skip=True),
@@ -2907,7 +2901,7 @@ _dlc_items = [
     ERItemData("May the Best Win", 20090, ERItemCategory.GOODS, classification=ItemClassification.progression_deprioritized, inject=False), # fight dane
     ERItemData("The Two Fingers", 20090, ERItemCategory.GOODS, skip=True),
     ERItemData("Let Us Go Together", 20090, ERItemCategory.GOODS, skip=True),
-    ERItemData("O Mother", 2009004, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True), # hinterlands
+    *ERItemData("O Mother", 2009004, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True).create_shard(), # hinterlands
 
     ERItemData("Forager Brood Cookbook [6]", 2009301, ERItemCategory.GOODS),
     ERItemData("Forager Brood Cookbook [1]", 2009302, ERItemCategory.GOODS),
@@ -3044,10 +3038,6 @@ _dlc_items = [
     ERItemData("Recluses' Lock", 7830359, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Abyssal Lock", 7830360, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
     ERItemData("Ancient Ruins Lock", 7830361, ERItemCategory.GOODS, classification=ItemClassification.progression, lock=True),
-    
-    # MARK: DLC Key Shards
-    ERItemData("O Mother Shard", 2009004, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
-    ERItemData("Messmer's Kindling Shard", 2008021, ERItemCategory.GOODS, classification=ItemClassification.progression, other_lock=True),
     
     # MARK: DLC Imbued Keys
     ERItemData("Ancient Sword Key", 7830703, ERItemCategory.GOODS, classification=ItemClassification.progression),

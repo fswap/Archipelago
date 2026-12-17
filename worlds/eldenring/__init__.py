@@ -1250,13 +1250,25 @@ class EldenRing(World):
             or (item.is_dlc and self.dlc_enabled))
         ]
         
+        inject_locks = []
         if self.options.world_logic == "region_lock": # inject region lock items
             for item_name in item_table:
-                if ((self.base_enabled and item_table[item_name].lock and not item_table[item_name].is_dlc) 
-                or (self.dlc_enabled and item_table[item_name].lock and item_table[item_name].is_dlc)):
-                    if item_name != "Gravesite Lock" or self.base_enabled and self.dlc_enabled and not self.options.dlc_start:
-                        all_injectable_items += [item_table[item_name]]
+                if item_table[item_name].lock:
+                    if ((self.base_enabled and not item_table[item_name].is_dlc) 
+                    or (self.dlc_enabled and item_table[item_name].is_dlc)):
+                        if item_name != "Gravesite Lock" or self.base_enabled and self.dlc_enabled and not self.options.dlc_start:
+                            inject_locks.append(item_name)
+
+        for shard in shard_list:
+            if shard_list[shard] in self.options.key_item_shards.value and self.options.key_item_shards.value[shard_list[shard]]['Max'] > 1:
+                if shard.replace(" Shard", "") in inject_locks:
+                    inject_locks.remove(shard.replace(" Shard", ""))
+                    inject_locks.extend([shard for i in range(self.options.key_item_shards.value[shard_list[shard]]['Max'])])
+                elif (item_table[shard].is_dlc and self.dlc_enabled or not item_table[shard].is_dlc and self.base_enabled):
+                    all_injectable_items += [item_table[shard] for i in range(self.options.key_item_shards.value[shard_list[shard]]['Max'])]
         
+        if inject_locks: all_injectable_items += [item_table[lock] for lock in inject_locks]
+          
         if self.options.seperate_imbued_key:
             if self.base_enabled:
                 all_injectable_items += [
@@ -1265,11 +1277,6 @@ class EldenRing(World):
                     item_table["Crumbling Sword Key"]]
             if self.dlc_enabled:
                 all_injectable_items += [item_table["Ancient Sword Key"]]
-        
-        for shard in shard_list:
-            if (item_table[shard].is_dlc and self.dlc_enabled or not item_table[shard].is_dlc and self.base_enabled
-                ) and shard_list[shard] in self.options.key_item_shards.value and self.options.key_item_shards.value[shard_list[shard]]['Max'] > 1:
-                all_injectable_items += [item_table[shard] for i in range(self.options.key_item_shards.value[shard_list[shard]]['Max'])]
         
         if not self.base_enabled and not self.options.add_base_items:
             all_injectable_items += [
@@ -1877,7 +1884,7 @@ class EldenRing(World):
         if self.options.world_logic == "region_lock":
             if self.base_enabled:
                 self._add_entrance_rule("Weeping Peninsula", "Weeping Lock")
-                self._add_entrance_rule("Liurnia of The Lakes", "Liurnia Lock")
+                self._add_entrance_rule("Liurnia of The Lakes", "Liurnia Lock") # lambda state: self._has_key_or_shards(state, "Liurnia Lock")
                 
                 self._add_entrance_rule("Siofra River", "Siofra Lock")
                 self._add_entrance_rule("Nokron, Eternal City Start", "Siofra Lock")
