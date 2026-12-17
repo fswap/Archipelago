@@ -79,14 +79,16 @@ class KeyItemShards(OptionDict):
     min = 1
     max = 20
     def verify_keys(self):
-        for key, value in self.value.items():
+        self_dict = self.value.copy()
+        for key, value in self_dict.items():
             if key.__contains__("Shards"):
+                if len(value.keys()) != 2: raise OptionError(f"KeyItemShards {key}: is invalid, there needs to be a 'Req: #' and 'Max: #'")
                 for vkey, key_value in value.items():
-                    if vkey not in ("Req", "Max"): raise OptionError(f"Key {key}: {vkey} is invalid, it needs to be 'Req' or 'Max'")
-                    if key_value > self.max: key_value = self.max
-                    if key_value < self.min: key_value = self.min
+                    if vkey not in ("Req", "Max"): raise OptionError(f"KeyItemShards {key}: key {vkey} is invalid, there needs to be a 'Req: #' and 'Max: #'")
+                    if key_value > self.max: self.value[key][vkey] = self.max
+                    if key_value < self.min: self.value[key][vkey] = self.min
             elif key == "Random":
-                if not isinstance(value, bool): raise OptionError(f"Key {key}: {value} is invalid, it needs to be true or false")
+                if not isinstance(value, bool): raise OptionError(f"KeyItemShards {key}: {value} is invalid, it needs to be true or false")
 
 # skipping og item and injecting are done automatically
 shard_list = { # item name: option name
