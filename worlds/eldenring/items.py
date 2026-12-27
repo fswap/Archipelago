@@ -231,7 +231,7 @@ class ERItemData:
         
         # code to skip certain dlc items
         if self.is_dlc and options.add_dlc_items and not options.dlc_start:
-            if self.scadu or self.base_name == "Revered Spirit Ash":
+            if self.scadu or "Revered Spirit Ash" in self.base_name:
                 return True
         elif not self.is_dlc and options.enable_dlc and options.add_base_items and options.dlc_start:
             if (("Sacred Tears" in options.dlc_starting_items.value and self.base_name == "Sacred Tear")

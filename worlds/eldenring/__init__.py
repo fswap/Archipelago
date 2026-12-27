@@ -741,21 +741,23 @@ class EldenRing(World):
                     # Only remove from all_excluded if excluded does not have priority over missable
                     if not (self.options.missable_location_behavior < self.options.excluded_location_behavior):
                         self.all_excluded_locations.remove(location.name)
-                
-                # Replace non-randomized items with events that give the default item
-                event_item = (
-                    self.create_item(location.default_item_name) if location.default_item_name
-                    else ERItem.event(location.name, self.player)
-                )
+                        
+                if location.default_item_name != "Dummy item":
+                    # Replace non-randomized items with events that give the default item
+                    event_item = (
+                        self.create_item(location.default_item_name) if location.default_item_name
+                        else ERItem.event(location.name, self.player)
+                    )
 
-                new_location = ERLocation(
-                    self.player,
-                    location,
-                    parent = new_region,
-                )
-                new_location.place_locked_item(event_item)
-
-            new_region.locations.append(new_location)
+                    new_location = ERLocation(
+                        self.player,
+                        location,
+                        parent = new_region,
+                    )
+                    new_location.place_locked_item(event_item)
+                else: new_location = 0
+            
+            if new_location: new_region.locations.append(new_location)
 
         self.multiworld.regions.append(new_region)
         self.created_regions.add(region_name)
