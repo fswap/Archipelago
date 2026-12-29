@@ -319,6 +319,8 @@ class EldenRing(World):
             self.options.separate_progression.value = 0
             self.options.final_boss_order.value = 0
         
+        if self.options.traps_replace_anything: self.options.traps_in_shop.value = 0
+        
         self.created_regions = set()
         self.all_excluded_locations.update(self.options.exclude_locations.value)
         
@@ -811,7 +813,10 @@ class EldenRing(World):
         filler = [i for i in self.itempool if i.data.filler]
         print(f"EldenRing filler items: {len(filler)}")
         
-        self._add_traps(filler)
+        if self.options.traps_replace_anything:
+            self._add_traps([i for i in self.itempool if ItemClassification.progression not in i.classification and ItemClassification.useful not in i.classification])
+        else: 
+            self._add_traps(filler)
         
         self.multiworld.itempool += self.itempool
             
@@ -3737,6 +3742,7 @@ class EldenRing(World):
                 "death_link_amnesty": self.options.death_link_amnesty.value,
                 
                 "traps_in_shop": self.options.traps_in_shop.value,
+                "traps_replace_anything": self.options.traps_replace_anything.value,
                 "total_trap_count": self.options.total_trap_count.value,
                 "ngplus_trap_chance": self.options.ngplus_trap_chance.value,
                 "status_trap_chance": self.options.status_trap_chance.value,

@@ -430,6 +430,12 @@ class TrapsInShop(Toggle):
     This doesn't effect other peoples traps."""
     display_name = "Traps in Shop"
 
+class TrapsReplaceAnything(Toggle): # this option will stay hidden, but can be used if ` traps_replace_anything: true ` is added to yaml
+    """Allow traps to replace anything non progression/useful instead of only filler.
+    Turns off no traps in shops since fill errors."""
+    display_name = "Traps Replace Anything"
+    visibility = Visibility.none
+
 class TotalTrapCount(Range):
     """Total amount of traps in the world.
     \nThis can be capped to total filler your world has or 1000 if you're crazy.
@@ -924,6 +930,7 @@ class EROptions(PerGameCommonOptions):
     death_link_amnesty: DeathLinkAmnesty
     
     traps_in_shop: TrapsInShop
+    traps_replace_anything: TrapsReplaceAnything
     total_trap_count: TotalTrapCount
     ngplus_trap_chance: NGPlusTrapChance
     status_trap_chance: StatusTrapChance
@@ -1040,6 +1047,7 @@ option_groups = [
     ]),
     OptionGroup("Traps", [
         TrapsInShop,
+        TrapsReplaceAnything,
         TotalTrapCount,
         NGPlusTrapChance,
         StatusTrapChance,

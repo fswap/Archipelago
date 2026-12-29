@@ -36,7 +36,7 @@ class ERBossInfo:
 # https://github.com/vawser/Smithbox/blob/main/src/Smithbox.Data/Assets/Aliases/ER/EventFlags.json for flag id
 base_bosses = [
     # MARK: Limgrave
-    ERBossInfo("Solder of Godrick", ["Limgrave"], 18000850, 18000850, locations=[]), # doesn't have an item behind it since emote spots dont count
+    ERBossInfo("Solder of Godrick (LG)", ["Limgrave"], 18000850, 18000850, locations=[]), # doesn't have an item behind it since emote spots dont count
     ERBossInfo("Tree Sentinel (LG)", ["Limgrave", "Overworld"], 1042360800, 1042360800,
         locations=[
             "LG/TFS: Golden Halberd - first field boss"
@@ -791,7 +791,7 @@ base_bosses = [
             "LRC/WCR: Talisman Pouch - mainboss drop"
         ]
     ),
-    ERBossInfo("Morgott, The Omen King (LRC)", ["Leyndell, Royal Capital", "Remembrance", "Great Rune", "Main"], 11000800, 11000800,
+    ERBossInfo("Morgott, The Omen King (LRC)", ["Leyndell, Royal Capital", "Remembrance", "Great Rune", "Main"], 11000800, 11000800, allow_rykard=True,
         locations=[
             "LRC/QB: Morgott's Great Rune - mainboss drop",
             "LRC/QB: Remembrance of the Omen King - mainboss drop"
@@ -988,8 +988,8 @@ base_bosses = [
             "LAC/LCA: All-Knowing Greaves - boss drop"
         ]
     ),
-    ERBossInfo("Godfrey, First Elden Lord (LAC)", [], 11050801, None, locations=[]),
-    ERBossInfo("Hoarah Loux (LAC)", ["Leyndell, Ashen Capital", "Remembrance", "Main"], 11050800, 11050800,
+    ERBossInfo("Godfrey, First Elden Lord (LAC)", [], 11050801, None, allow_rykard=True, locations=[]),
+    ERBossInfo("Hoarah Loux (LAC)", ["Leyndell, Ashen Capital", "Remembrance", "Main"], 11050800, 11050800, allow_rykard=True,
         locations=[
             "LAC/QB: Remembrance of Hoarah Loux - mainboss drop"
         ]
@@ -1036,7 +1036,7 @@ dlc_bosses = [
     ),
     
     # MARK: Belurat
-    ERBossInfo("Divine Beast Dancing Lion (BTS)", ["Belurat", "DLC Remembrance"], 20000800, 20000800,
+    ERBossInfo("Divine Beast Dancing Lion (BTS)", ["Belurat", "DLC Remembrance"], 20000800, 20000800, allow_rykard=True,
         locations=[
             "BTS/SF: Remembrance of the Dancing Lion - mainboss drop",
             "BTS/BTS: Divine Beast Head - boss drop"
@@ -1044,7 +1044,7 @@ dlc_bosses = [
     ),
     
     # MARK: Castle Ensis
-    ERBossInfo("Rellana, Twin Moon Knight (CE)", ["Castle Ensis", "DLC Remembrance", "DLC Main"], 2048440800, 2048440800,
+    ERBossInfo("Rellana, Twin Moon Knight (CE)", ["Castle Ensis", "DLC Remembrance", "DLC Main"], 2048440800, 2048440800, allow_rykard=True,
         locations=[
             "CE/CLC: Remembrance of the Twin Moon Knight - mainboss drop"
         ]
@@ -1175,14 +1175,14 @@ dlc_bosses = [
     ),
     
     # MARK: Shadow Keep
-    ERBossInfo("Messmer the Impaler (SK)", [], 21010801, None, locations=[]),
-    ERBossInfo("Base Serpent Messmer (SK)", ["Shadow Keep", "DLC Remembrance"], 21010800, 21010800,
+    ERBossInfo("Messmer the Impaler (SK)", [], 21010801, None, allow_rykard=True, locations=[]),
+    ERBossInfo("Base Serpent Messmer (SK)", ["Shadow Keep", "DLC Remembrance"], 21010800, 21010800, allow_rykard=True,
         locations=[
             "SK/DCE: Remembrance of the Impaler - mainboss drop",
             "SK/DCE: Messmer's Kindling - mainboss drop"
         ]
     ),
-    ERBossInfo("Golden Hippopotamus (SK)", ["Shadow Keep"], 21000850, 21000850,
+    ERBossInfo("Golden Hippopotamus (SK)", ["Shadow Keep"], 21000850, 21000850, allow_rykard=True,
         locations=[
             "SK/SKMG: Aspects of the Crucible: Thorns - boss drop",
             "SK/SKMG: Scadutree Fragment x2 - boss drop"
@@ -1257,7 +1257,7 @@ dlc_bosses = [
     ),
     
     # MARK: Ancient Ruins of Rauh
-    ERBossInfo("Romina, Saint of the Bud (ARR)", ["Ancient Ruins of Rauh", "DLC Overworld", "DLC Remembrance", "DLC Main"], 2044450800, 2044450800,
+    ERBossInfo("Romina, Saint of the Bud (ARR)", ["Ancient Ruins of Rauh", "DLC Overworld", "DLC Remembrance", "DLC Main"], 2044450800, 2044450800, allow_rykard=True,
         locations=[
             "ARR/CBME: Remembrance of the Saint of the Bud - mainboss drop"
         ]
